@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>填报中心 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="app-header">
+    <div class="app-logo">◈ 明阳能碳管理平台</div>
+    <nav class="app-nav" id="appNav"></nav>
+    <div class="app-user">信阳基地 · 抄表员 ｜ 张工</div>
+  </div>
+
+  <div class="app-body light">
+    <div class="page-title">手工填报中心（非智能表计）</div>
+    <div class="page-desc">非智能表计 23 个计量点 ｜ 填报 + 双人复核 ｜ 数据质量校验（完整性/突变值/跨表一致性） ｜ 已复核数据自动进入核算</div>
+
+    <div class="stat-row">
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">今日待填报</div>
+        <div class="value">3<span class="unit">个计量点</span></div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">今日待复核</div>
+        <div class="value">2<span class="unit">条</span></div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">本月填报完成率</div>
+        <div class="value">94<span class="unit">%</span></div>
+        <div style="font-size:11px;color:#64748B;">23 非智能表计+气/水表，周期填报口径</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">数据校验异常</div>
+        <div class="value">1<span class="unit">条</span></div>
+        <div style="font-size:12px;color:#FF8800;">宿舍楼21# 突变 +38%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>待填报计量点（本月周期）</span></div>
+      <table>
+        <thead><tr><th>采集点名称</th><th>所属区域</th><th>介质</th><th>抄表周期</th><th>最近读数</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>天然气计量点（户名：明阳新能源材料技术（信阳）有限公司）</td><td>全厂</td><td>天然气</td><td>月度</td><td>—</td><td><span class="badge warn">待填报</span></td>
+            <td><button class="btn" style="padding:4px 12px;" onclick="location.href='filling_entry.html'">录入</button></td>
+          </tr>
+          <tr>
+            <td>水表（总表）</td><td>全厂</td><td>水</td><td>月度</td><td>12,480 m³</td><td><span class="badge warn">待填报</span></td>
+            <td><button class="btn" style="padding:4px 12px;" onclick="location.href='filling_entry.html'">录入</button></td>
+          </tr>
+          <tr>
+            <td>宿舍楼 20# 非智能表</td><td>宿舍及食堂</td><td>电力</td><td>周</td><td>2,360 kWh</td><td><span class="badge warn">待填报</span></td>
+            <td><button class="btn" style="padding:4px 12px;" onclick="location.href='filling_entry.html'">录入</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>待复核数据（双人复核）</span></div>
+      <table>
+        <thead><tr><th>采集点</th><th>填报人</th><th>填报值</th><th>上期值</th><th>变化</th><th>校验</th><th>复核</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>办公楼 18#电箱</td><td>张工</td><td>4,120 kWh</td><td>4,085 kWh</td><td style="color:#00A870;">+0.9%</td>
+            <td><span class="badge ok">通过</span></td><td><button class="btn" style="padding:4px 12px;background:#00A870;" onclick="alert('已通过复核：数据已计入核算（留痕）。')">通过</button></td>
+          </tr>
+          <tr>
+            <td>宿舍楼21#</td><td>张工</td><td>3,860 kWh</td><td>2,795 kWh</td><td style="color:#E84026;">+38.1%</td>
+            <td><span class="badge bad">突变异常</span></td><td><button class="btn" style="padding:4px 12px;background:#FF8800;" onclick="alert('原型演示：打开修正界面，重新录入并提交复核。')">核对修正</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size:12px;color:#64748B;margin-top:10px;">校验规则：完整性、突变值（阈值可配置）、跨表一致性（总表=分表之和±容差）。复核通过后数据才进入核算，全过程留痕可溯源。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>快捷录入（抄表员）</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div style="background:#F5F8FC;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:6px;">手动录入</div>
+          <div style="font-size:12px;color:#33415C;">选择计量点 → 输入读数 → 自动计算本期用量 → 提交复核</div>
+        </div>
+        <div style="background:#F5F8FC;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:6px;">拍照抄表（移动端）</div>
+          <div style="font-size:12px;color:#33415C;">拍照识别表计读数，自动填写，现场留证</div>
+        </div>
+        <div style="background:#F5F8FC;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:6px;">Excel 批量导入</div>
+          <div style="font-size:12px;color:#33415C;">支持批量导入模板，一次导入多表计读数</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:14px;">
+        <button class="btn" onclick="location.href='filling_entry.html'">进入录入界面</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="window.open('reports/import_template.md','_blank')">下载批量导入模板</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/nav.js"></script>
+</body>
+</html>

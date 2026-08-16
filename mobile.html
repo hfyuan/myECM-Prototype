@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动端 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+<style>
+  .mv { display: none; }
+  .mv.active { display: block; }
+  .mv-chart { height: 170px; }
+  .mv-list-item { background: rgba(18,34,66,0.9); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 12px; }
+  .mv-list-item .t { color: #B8C4D9; margin-bottom: 4px; }
+  .mv-list-item .v { color: #fff; font-weight: 600; font-size: 13px; }
+</style>
+</head>
+<body style="background:#0A1428;">
+<div class="mobile-frame">
+  <div class="mobile-header">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2>信阳基地 · 能碳</h2>
+      <span class="badge ok" style="font-size:11px;">数据实时</span>
+    </div>
+    <div class="date" id="mdate">2026-08-15 14:32</div>
+  </div>
+
+  <div class="mobile-tab" id="mTabs">
+    <a href="#" data-view="overview" class="active">总览</a>
+    <a href="#" data-view="energy">能耗</a>
+    <a href="#" data-view="carbon">碳排</a>
+    <a href="#" data-view="alarm">预警</a>
+    <a href="#" data-view="fill">填报</a>
+  </div>
+
+  <!-- ============ 视图1：总览 ============ -->
+  <div class="mv active" id="view-overview">
+    <div class="card mobile-card">
+      <div class="card-title"><span>今日关键指标</span></div>
+      <div class="kpi-grid" style="grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="kpi-card">
+          <div class="label">今日用电</div>
+          <div class="value" style="font-size:20px;">29.8<span class="unit">MWh</span></div>
+          <div class="delta down">▼ 较昨日 -4.2%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">光伏发电</div>
+          <div class="value" style="font-size:20px;">1.20<span class="unit">万kWh</span></div>
+          <div class="delta up">▲ 今日减碳 12.0t</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">绿电自给率</div>
+          <div class="value" style="font-size:20px;">40.2<span class="unit">%</span></div>
+          <div class="delta up">▲ 本月累计</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">碳排放进度</div>
+          <div class="value" style="font-size:20px;">62.3<span class="unit">%</span></div>
+          <div class="delta down">预算余量 1,446t</div>
+        </div>
+      </div>
+    </div>
+    <div class="card mobile-card">
+      <div class="card-title"><span>实时负荷曲线（24h）</span><span class="tag">实时</span></div>
+      <div id="chartLoad" class="chart mv-chart"></div>
+    </div>
+    <div class="card mobile-card">
+      <div class="card-title"><span>预警与任务</span></div>
+      <div class="alert-bar" style="margin-top:0;">⚠ 叶片二厂西侧照明用电 6h 未上报（待确认）</div>
+      <div class="alert-bar">⚠ 宿舍楼21# 用电量突变 +38%（待人工复核）</div>
+      <div style="background:rgba(0,82,217,0.12);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;margin-top:8px;">
+        📋 待办：3 个非智能表计抄表录入待复核（今日 17:00 前）
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 视图2：能耗 ============ -->
+  <div class="mv" id="view-energy">
+    <div class="card mobile-card">
+      <div class="card-title"><span>今日能耗概览</span></div>
+      <div class="kpi-grid" style="grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="kpi-card"><div class="label">今日用电</div><div class="value" style="font-size:18px;">29.8<span class="unit">MWh</span></div></div>
+        <div class="kpi-card"><div class="label">本月用电</div><div class="value" style="font-size:18px;">1,248.6<span class="unit">MWh</span></div></div>
+        <div class="kpi-card"><div class="label">外购网电</div><div class="value" style="font-size:18px;">17.8<span class="unit">MWh</span></div></div>
+        <div class="kpi-card"><div class="label">光伏自用</div><div class="value" style="font-size:18px;">12.0<span class="unit">MWh</span></div></div>
+      </div>
+    </div>
+    <div class="card mobile-card">
+      <div class="card-title"><span>近7日用电</span></div>
+      <div id="chartWeek" class="chart mv-chart"></div>
+    </div>
+    <div class="card mobile-card">
+      <div class="card-title"><span>区域用电（今日）</span></div>
+      <div class="mv-list-item"><div class="t">主机总装车间</div><div class="v">10.4 MWh</div></div>
+      <div class="mv-list-item"><div class="t">叶片一厂</div><div class="v">8.3 MWh</div></div>
+      <div class="mv-list-item"><div class="t">叶片二厂</div><div class="v">6.0 MWh</div></div>
+      <div class="mv-list-item"><div class="t">公用动力</div><div class="v">2.7 MWh</div></div>
+      <div class="mv-list-item"><div class="t">办公宿舍</div><div class="v">2.4 MWh</div></div>
+      <div style="text-align:center;margin-top:10px;"><a href="energy_query.html" style="color:#4DC9FF;font-size:12px;">进入完整能耗查询 →</a></div>
+    </div>
+  </div>
+
+  <!-- ============ 视图3：碳排 ============ -->
+  <div class="mv" id="view-carbon">
+    <div class="card mobile-card">
+      <div class="card-title"><span>碳排放概览</span></div>
+      <div class="kpi-grid" style="grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="kpi-card"><div class="label">年度碳排放</div><div class="value" style="font-size:18px;">3,833<span class="unit">tCO₂</span></div></div>
+        <div class="kpi-card"><div class="label">较2024年</div><div class="value" style="font-size:18px;color:#3DDC97;">-49.4%</div></div>
+        <div class="kpi-card"><div class="label">单位产品碳排</div><div class="value" style="font-size:18px;">10.74<span class="unit">tCO₂/台</span></div></div>
+        <div class="kpi-card"><div class="label">预算执行率</div><div class="value" style="font-size:18px;">62.3<span class="unit">%</span></div></div>
+      </div>
+    </div>
+    <div class="card mobile-card">
+      <div class="card-title"><span>碳排放趋势（三年）</span></div>
+      <div id="chartCarbon" class="chart mv-chart"></div>
+    </div>
+    <div style="text-align:center;margin-top:4px;"><a href="carbon_accounting.html" style="color:#4DC9FF;font-size:12px;">进入完整碳核算 →</a></div>
+  </div>
+
+  <!-- ============ 视图4：预警 ============ -->
+  <div class="mv" id="view-alarm">
+    <div class="card mobile-card">
+      <div class="card-title"><span>实时预警（2 条）</span><span class="tag">实时</span></div>
+      <div class="alert-bar" style="margin-top:0;">⚠ 叶片二厂西侧照明用电 6h 未上报<br><span style="color:#7A8BA6;">采集断线 · 自动重试中 · 08-15 08:12</span></div>
+      <div class="alert-bar" style="margin-top:8px;">⚠ 宿舍楼21# 用电量突变 +38%<br><span style="color:#7A8BA6;">突变检测触发 · 待人工复核 · 08-15 06:30</span></div>
+    </div>
+    <div class="card mobile-card">
+      <div class="card-title"><span>近期预警记录</span></div>
+      <div class="mv-list-item"><div class="t">08-14 叶片二厂网关波动</div><div class="v" style="color:#FFB020;">已恢复（自动）</div></div>
+      <div class="mv-list-item"><div class="t">08-12 8月用电预测达预算96.6%</div><div class="v" style="color:#FFB020;">黄色预警 · 已关注</div></div>
+      <div class="mv-list-item"><div class="t">08-10 无超排放预警</div><div class="v" style="color:#3DDC97;">正常</div></div>
+    </div>
+  </div>
+
+  <!-- ============ 视图5：填报 ============ -->
+  <div class="mv" id="view-fill">
+    <div class="card mobile-card">
+      <div class="card-title"><span>待办抄表（3 个）</span></div>
+      <div class="mv-list-item"><div class="t">天然气计量点（明阳新能源材料技术（信阳）有限公司）</div><div class="v">待录入 · 月度</div></div>
+      <div class="mv-list-item"><div class="t">水表（总表）</div><div class="v">待录入 · 月度</div></div>
+      <div class="mv-list-item"><div class="t">宿舍楼 20# 非智能表</div><div class="v">待录入 · 周</div></div>
+    </div>
+    <div class="card mobile-card">
+      <div class="card-title"><span>快捷填报</span></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" style="flex:1;" onclick="alert('拍照识别：已捕获表计读数（模拟），确认后提交待复核。')">拍照抄表</button>
+        <button class="btn" style="flex:1;background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="location.href='filling_entry.html'">手动录入</button>
+      </div>
+      <div style="font-size:11px;color:#7A8BA6;margin-top:8px;">支持双人复核流程 ｜ 填报数据自动进入核算</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:12px;font-size:12px;color:#7A8BA6;display:flex;justify-content:center;gap:18px;">
+    <a href="dashboard.html" style="color:#7A8BA6;">大屏驾驶舱</a>
+    <a href="energy_query.html" style="color:#7A8BA6;">业务平台</a>
+    <a href="group_dashboard.html" style="color:#7A8BA6;">集团版</a>
+    <a href="index.html" style="color:#4DC9FF;">返回原型导航</a>
+  </div>
+</div>
+
+<script>
+var d = new Date(), p = x => x<10 ? '0'+x : x;
+document.getElementById('mdate').textContent = d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+var tip = {backgroundColor:'#122242',borderColor:'rgba(77,201,255,0.4)',textStyle:{color:'#fff'}};
+
+/* Tab 切换（单页多视图，不跳转PC） */
+var tabs = document.querySelectorAll('#mTabs a');
+tabs.forEach(function (t) {
+  t.addEventListener('click', function (e) {
+    e.preventDefault();
+    tabs.forEach(function (x) { x.classList.remove('active'); });
+    document.querySelectorAll('.mv').forEach(function (v) { v.classList.remove('active'); });
+    t.classList.add('active');
+    document.getElementById('view-' + t.dataset.view).classList.add('active');
+    // 延迟 resize 让隐藏视图的图表正确渲染
+    setTimeout(function () { ['chartWeek','chartCarbon'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && echarts.getInstanceByDom(el)) echarts.getInstanceByDom(el).resize();
+    }); }, 50);
+  });
+});
+
+/* 总览：实时负荷（8760典型日） */
+echarts.init(document.getElementById('chartLoad')).setOption({
+  tooltip: tip,
+  grid:{left:36,right:8,top:14,bottom:18},
+  xAxis:{type:'category',data:MY.typicalDay.hours,axisLine:{lineStyle:{color:'#3A5070'}},axisLabel:{color:'#7A8BA6',fontSize:9,interval:3}},
+  yAxis:{type:'value',name:'MW',nameTextStyle:{color:'#7A8BA6',fontSize:10},axisLabel:{color:'#7A8BA6',fontSize:9},splitLine:{lineStyle:{color:'rgba(58,80,112,0.25)'}}},
+  series:[{type:'line',data:MY.typicalDay.load,smooth:true,symbol:'none',lineStyle:{color:'#4DC9FF',width:2},
+    areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(77,201,255,0.3)'},{offset:1,color:'rgba(77,201,255,0.02)'}])}}]
+});
+
+/* 能耗视图：近7日（8760 日形状前7天按日） */
+var weekLabels = ['08-09','08-10','08-11','08-12','08-13','08-14','08-15'];
+var weekData = MY.dayValue ? MY.dayValue(2025, 8, 'all').slice(0, 7).map(function (v) { return +(v * 10).toFixed(1); }) : [92,98,105,96,102,99,95];
+echarts.init(document.getElementById('chartWeek')).setOption({
+  tooltip: tip,
+  grid:{left:40,right:8,top:14,bottom:18},
+  xAxis:{type:'category',data:weekLabels,axisLine:{lineStyle:{color:'#3A5070'}},axisLabel:{color:'#7A8BA6',fontSize:9}},
+  yAxis:{type:'value',name:'MWh',nameTextStyle:{color:'#7A8BA6',fontSize:10},axisLabel:{color:'#7A8BA6',fontSize:9},splitLine:{lineStyle:{color:'rgba(58,80,112,0.25)'}}},
+  series:[{type:'bar',data:weekData,itemStyle:{color:'#0052D9',borderRadius:[3,3,0,0]},barWidth:'50%'}]
+});
+
+/* 碳排视图：三年趋势（真实） */
+echarts.init(document.getElementById('chartCarbon')).setOption({
+  tooltip: tip,
+  grid:{left:44,right:8,top:14,bottom:18},
+  xAxis:{type:'category',data:['2023','2024','2025'],axisLine:{lineStyle:{color:'#3A5070'}},axisLabel:{color:'#7A8BA6',fontSize:9}},
+  yAxis:{type:'value',name:'tCO₂',nameTextStyle:{color:'#7A8BA6',fontSize:10},axisLabel:{color:'#7A8BA6',fontSize:9},splitLine:{lineStyle:{color:'rgba(58,80,112,0.25)'}}},
+  series:[{type:'bar',data:MY.years.carbonTotal,barWidth:'38%',
+    itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#2FB86B'},{offset:1,color:'#0052D9'}]),borderRadius:[4,4,0,0]},
+    label:{show:true,position:'top',color:'#B8C4D9',fontSize:9}}]
+});
+</script>
+</body>
+</html>

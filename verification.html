@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>碳核查支撑 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="app-header">
+    <div class="app-logo">◈ 明阳能碳管理平台</div>
+    <nav class="app-nav" id="appNav"></nav>
+    <div class="app-user">信阳基地 · 碳管理专员 ｜ 审计支持 ｜ 王工</div>
+  </div>
+
+  <div class="app-body light">
+    <div class="page-title">碳核查支撑</div>
+    <div class="page-desc">"原始采集—计算核算—报表核查"三级溯源 ｜ 过程数据与原始凭证追踪 ｜ 碳排放报告在线自动生成 ｜ 核查材料一键组卷导出 ｜ 关键数据存证防篡改</div>
+
+    <div class="stat-row">
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">已支撑核查年度</div>
+        <div class="value">2023-2025<span class="unit"></span></div>
+        <div style="font-size:12px;color:#00A870;">第三方核查已通过</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">凭证存证数</div>
+        <div class="value">128<span class="unit">份</span></div>
+        <div style="font-size:12px;color:#00A870;">哈希链存证 ✓</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">报告自动生成</div>
+        <div class="value" style="font-size:18px;">6<span class="unit">份</span></div>
+        <div style="font-size:12px;color:#00A870;">年度+专项</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">待补凭证</div>
+        <div class="value">2<span class="unit">份</span></div>
+        <div style="font-size:12px;color:#FF8800;">12月电费单待上传</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>三级数据溯源（2025 年度碳排放核算）</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div style="background:#F5F8FC;border-radius:8px;padding:14px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:8px;">① 原始采集层</div>
+          <div style="font-size:12px;color:#33415C;line-height:1.9;">
+            • 总表1#/2# 智能电表（DLT645 自动采集）<br>
+            • 2025 年累计电量 650.01万kWh<br>
+            • 采集时间戳 / 采集方式留痕<br>
+            • 凭证：电费结算单 12 份（已上传 10 份）<br>
+            • 绿电凭证：4 份已存证
+          </div>
+        </div>
+        <div style="background:#F5F8FC;border-radius:8px;padding:14px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:8px;">② 计算核算层</div>
+          <div style="font-size:12px;color:#33415C;line-height:1.9;">
+            • 折标：GB/T 2589（当量1.229/等价2.856）<br>
+            • 碳排 = 6,500.1 MWh × 0.5897 = 3,833.11 tCO₂<br>
+            • 因子版本：HN-2023-0.5897<br>
+            • 公式ID / 计算时间 / 操作人留痕
+          </div>
+        </div>
+        <div style="background:#F5F8FC;border-radius:8px;padding:14px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:8px;">③ 报表核查层</div>
+          <div style="font-size:12px;color:#33415C;line-height:1.9;">
+            • 《2025年度碳排放报告》自动生成<br>
+            • 核查材料组卷（报告+凭证+计算过程）<br>
+            • 哈希存证：验证码可查<br>
+            • 第三方核查结论：已通过 ✓
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:16px;">
+        <button class="btn" onclick="window.open('reports/verification_package.html','_blank')">一键组卷导出（核查材料）</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="alert('原型演示：该操作将在正式系统中执行（验证存证哈希）。')">验证存证哈希</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="window.open('reports/carbon_report_2025.html','_blank')">重新生成碳排放报告</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card">
+        <div class="card-title"><span>凭证库（已存证）</span></div>
+        <table>
+          <thead><tr><th>凭证类型</th><th>数量</th><th>存证状态</th></tr></thead>
+          <tbody>
+            <tr><td>电费结算单（2025）</td><td>10/12</td><td><span class="badge ok">已存证</span></td></tr>
+            <tr><td>绿电交易凭证</td><td>4</td><td><span class="badge ok">已存证</span></td></tr>
+            <tr><td>光伏发电量台账</td><td>12（月）</td><td><span class="badge ok">已存证</span></td></tr>
+            <tr><td>供应商碳足迹报告</td><td>3</td><td><span class="badge ok">已存证</span></td></tr>
+            <tr><td>12月电费单</td><td>0/1</td><td><span class="badge warn">待上传</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>核查任务与报告</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+          <div style="background:#EBF7F0;border:1px solid #BFE3D0;border-radius:8px;padding:10px 12px;">
+            <b style="color:#00A870;">2025 年度碳排放核查</b>
+            <div style="font-size:12px;color:#64748B;margin-top:4px;">报告已生成 ｜ 材料已组卷 ｜ 核查通过 ｜ 存证码: 8F3A...</div>
+          </div>
+          <div style="background:#F5F8FC;border:1px solid #E2E8F2;border-radius:8px;padding:10px 12px;">
+            <b style="color:#33415C;">2024 年度碳排放核查</b>
+            <div style="font-size:12px;color:#64748B;margin-top:4px;">已归档（供对比）</div>
+          </div>
+          <div style="background:#F5F8FC;border:1px solid #E2E8F2;border-radius:8px;padding:10px 12px;">
+            <b style="color:#33415C;">产品碳足迹核查（委托第三方）</b>
+            <div style="font-size:12px;color:#64748B;margin-top:4px;">按 GB/T 24067 出具报告 ✓</div>
+          </div>
+          <div style="background:#FFF4E6;border:1px solid #FFD9A8;border-radius:8px;padding:10px 12px;">
+            <b style="color:#E8590C;">待办：2026 年度核查准备</b>
+            <div style="font-size:12px;color:#64748B;margin-top:4px;">需补齐 12 月电费单与 2 家供应商数据</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/nav.js"></script>
+</body>
+</html>

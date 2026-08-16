@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报表中心 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="app-header">
+    <div class="app-logo">◈ 明阳能碳管理平台</div>
+    <nav class="app-nav" id="appNav"></nav>
+    <div class="app-user">信阳基地 · 报表专员 ｜ 赵工</div>
+  </div>
+
+  <div class="app-body light">
+    <div class="page-title">报表中心</div>
+    <div class="page-desc">能耗双控报表 ｜ 碳排放报告 ｜ 多周期自动生成 ｜ 对接省级工业节能与绿色发展管理平台（green.miit.gov.cn）报送</div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>报表生成</span>
+        <span style="font-size:12px;color:#64748B;font-weight:400;">报表模板可配置（口径：当量/等价、统计期、指标项）</span>
+      </div>
+      <div class="filter-bar">
+        <label style="font-size:13px;color:#33415C;">报表类型</label>
+        <select>
+          <option>能耗双控报表（月度/年度）</option>
+          <option>碳排放核算报告</option>
+          <option>产品碳足迹报告</option>
+          <option>能效对标报告</option>
+          <option>集团报送报表</option>
+        </select>
+        <label style="font-size:13px;color:#33415C;">统计期</label>
+        <select><option>2025 年度</option><option>2025 年 12 月</option><option>2025 年 Q4</option></select>
+        <label style="font-size:13px;color:#33415C;">口径</label>
+        <select><option>等价值</option><option>当量值</option></select>
+        <button class="btn" onclick="window.open('reports/energy_report_2025.html','_blank')">生成报表</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="window.open('reports/energy_report_2025.html','_blank')">导出 Excel</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="window.open('reports/energy_report_2025.html','_blank')">导出 PDF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>2025 年度能源消费与碳排放汇总（等价值）</span></div>
+      <table>
+        <thead>
+          <tr><th>能源种类</th><th>项目</th><th>2023年</th><th>2024年</th><th>2025年</th><th>2025同比</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="2">电力（网电）</td><td>实物量（万kWh）</td><td>837.00</td><td>1,285.61</td><td>650.01</td><td style="color:#E84026;">▼ -49.4%</td></tr>
+          <tr><td>折标量（tce，等价）</td><td>2,390.47</td><td>3,671.70</td><td>1,856.43</td><td style="color:#E84026;">▼ -49.4%</td></tr>
+          <tr><td rowspan="2">电力（光伏电）</td><td>实物量（万kWh）</td><td>299.93</td><td>313.41</td><td>437.61</td><td style="color:#00A870;">▲ +39.6%</td></tr>
+          <tr><td>折标量（tce，等价）</td><td>856.60</td><td>895.10</td><td>1,249.81</td><td style="color:#00A870;">▲ +39.6%</td></tr>
+          <tr><td rowspan="2"><b>综合能源消费量</b></td><td>当量值（tce）</td><td>1,397.29</td><td>1,965.20</td><td><b>1,336.68</b></td><td style="color:#E84026;">▼ -32.0%</td></tr>
+          <tr><td>等价值（tce）</td><td>3,247.07</td><td>4,566.80</td><td><b>3,106.24</b></td><td style="color:#E84026;">▼ -32.0%</td></tr>
+          <tr><td rowspan="2"><b>单位产品综合能耗</b></td><td>当量值（tce/台）</td><td>5.06</td><td>5.80</td><td><b>3.74</b></td><td style="color:#E84026;">▼ -35.5%</td></tr>
+          <tr><td>等价值（tce/台）</td><td>11.76</td><td>13.47</td><td><b>8.70</b></td><td style="color:#E84026;">▼ -35.4%</td></tr>
+          <tr><td rowspan="2"><b>单位工业增加值能耗</b></td><td>当量值（tce/万元）</td><td>0.0223</td><td>0.0246</td><td><b>0.0147</b></td><td style="color:#E84026;">▼ -40.2%</td></tr>
+          <tr><td>等价值（tce/万元）</td><td>0.0518</td><td>0.0572</td><td><b>0.0343</b></td><td style="color:#E84026;">▼ -40.0%</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:12px;color:#64748B;margin-top:10px;">折标系数：当量值 1.229 tce/万kWh、等价值 2.856 tce/万kWh（中电联《中国电力统计年鉴2025》）。与《行业协会证明》（中国农业机械工业协会风能装备分会）口径一致。</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card">
+        <div class="card-title"><span>2025 月度碳排放（年度真实值 3833.11 tCO₂ × 8760月度下网形状）</span></div>
+        <div id="chartMonth" class="chart chart-md"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>单位产品能耗对标行业（tce/台，当量）</span></div>
+        <div id="chartBench" class="chart chart-md"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>已生成报表记录</span></div>
+      <table>
+        <thead><tr><th>报表名称</th><th>统计期</th><th>口径</th><th>生成时间</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td>2025年度能耗双控报表</td><td>2025-01-01 ~ 2025-12-31</td><td>当量/等价</td><td>2026-01-05 08:30</td><td><span class="badge ok">已报送</span></td><td><a href="reports/energy_report_2025.html" style="color:#0052D9;" target="_blank">下载</a></td></tr>
+          <tr><td>2025年度碳排放核算报告</td><td>2025-01-01 ~ 2025-12-31</td><td>—</td><td>2026-01-08 14:20</td><td><span class="badge ok">已核查</span></td><td><a href="reports/carbon_report_2025.html" style="color:#0052D9;" target="_blank">下载</a></td></tr>
+          <tr><td>2025年12月能耗月报</td><td>2025-12-01 ~ 2025-12-31</td><td>等价值</td><td>2026-01-03 00:30</td><td><span class="badge ok">已报送</span></td><td><a href="reports/energy_monthly_202512.html" style="color:#0052D9;" target="_blank">下载</a></td></tr>
+          <tr><td>风力发电机组产品碳足迹报告</td><td>2025 年度</td><td>GB/T 24067</td><td>2026-02-10</td><td><span class="badge ok">已出具</span></td><td><a href="reports/carbon_footprint_report.html" style="color:#0052D9;" target="_blank">下载</a></td></tr>
+          <tr><td>能效对标年度报告</td><td>2025 年度</td><td>—</td><td>2026-01-20</td><td><span class="badge ok">已归档</span></td><td><a href="reports/efficiency_report_2025.html" style="color:#0052D9;" target="_blank">下载</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+var tip = {backgroundColor:'#fff',borderColor:'#0052D9',textStyle:{color:'#1F2A44'}};
+echarts.init(document.getElementById('chartMonth')).setOption({
+  tooltip: tip,
+  grid:{left:56,right:16,top:24,bottom:24},
+  xAxis:{type:'category',data:MY.monthly8760.months,axisLine:{lineStyle:{color:'#CBD5E1'}},axisLabel:{color:'#64748B'}},
+  yAxis:{type:'value',name:'tCO₂',nameTextStyle:{color:'#64748B'},axisLabel:{color:'#64748B'},splitLine:{lineStyle:{color:'#E8EDF5'}}},
+  series:[{name:'月度碳排放',type:'bar',data:MY.monthlyCarbon,itemStyle:{color:'#0052D9',borderRadius:[4,4,0,0]},barWidth:'45%',label:{show:true,position:'top',color:'#0052D9',fontSize:10}}]
+});
+echarts.init(document.getElementById('chartBench')).setOption({
+  tooltip: tip,
+  grid:{left:56,right:16,top:24,bottom:24},
+  xAxis:{type:'category',data:['2023','2024','2025'],axisLine:{lineStyle:{color:'#CBD5E1'}},axisLabel:{color:'#64748B'}},
+  yAxis:{type:'value',name:'tce/台',nameTextStyle:{color:'#64748B'},axisLabel:{color:'#64748B'},splitLine:{lineStyle:{color:'#E8EDF5'}}},
+  series:[
+    {name:'明阳信阳',type:'bar',data:MY.years.energyPerProduct,itemStyle:{color:'#0052D9',borderRadius:[4,4,0,0]},label:{show:true,position:'top',color:'#0052D9'}},
+    {name:'行业标杆',type:'line',data:[4.6,4.4,4.2],smooth:true,lineStyle:{color:'#FF8800',width:2,type:'dashed'},itemStyle:{color:'#FF8800'}}
+  ]
+});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能效平衡与优化效果验证报告 · 河南明阳</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<div class="report-toolbar">
+  <button class="btn-back" onclick="history.back()">返回</button>
+  <button class="btn-print" onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+<div class="report">
+  <div class="report-header">
+    <div class="org">河南明阳智慧能源有限公司</div>
+    <h1>能效平衡与优化调度效果验证报告</h1>
+    <div class="meta">报告编号：MY-XY-2025-OPT-001 ｜ 基于 8760 规划情景仿真 ｜ 源网荷储一体化协同</div>
+  </div>
+
+  <div class="report-section">
+    <h2>一、优化目标</h2>
+    <p>结合能效对标与能流分析，通过光储荷协同调度优化储能充放电策略与生产排程，降低下网峰值与需量电费，提高光伏自消纳率。</p>
+  </div>
+
+  <div class="report-section">
+    <h2>二、优化前后关键指标对比（规划情景仿真）</h2>
+    <div class="report-kpi">
+      <div class="box"><div class="label">优化后峰段需量</div><div class="value">3.9<span class="u"> MW</span></div></div>
+      <div class="box"><div class="label">年节约需量电费</div><div class="value">16.8<span class="u"> 万元</span></div></div>
+      <div class="box"><div class="label">光伏自消纳率</div><div class="value">94.6%</div></div>
+      <div class="box"><div class="label">年节约总电费</div><div class="value">46.8<span class="u"> 万元</span></div></div>
+    </div>
+    <table class="report-table">
+      <thead><tr><th>指标</th><th class="num">优化前</th><th class="num">优化后</th><th>变化</th></tr></thead>
+      <tbody>
+        <tr><td>峰段下网电量</td><td class="num">4.21 MWh/日</td><td class="num">3.28 MWh/日</td><td style="color:#00A870;">▼ -22.1%</td></tr>
+        <tr><td>峰段最大需量</td><td class="num">4.40 MW</td><td class="num">3.90 MW</td><td style="color:#00A870;">▼ -11.4%</td></tr>
+        <tr><td>光伏自消纳率</td><td class="num">86.0%</td><td class="num">94.6%</td><td style="color:#00A870;">▲ +8.6pct</td></tr>
+        <tr><td>弃光率</td><td class="num">14.0%</td><td class="num">5.4%</td><td style="color:#00A870;">▼ -8.6pct</td></tr>
+      </tbody>
+    </table>
+    <p class="report-note">注：以上为规划情景仿真数据（新增 4MW 光伏 + 3MW/6MWh 储能），非实际运行数据；验证采用 8760 小时负荷数据仿真。</p>
+  </div>
+
+  <div class="report-section">
+    <h2>三、调度策略</h2>
+    <table class="report-table">
+      <thead><tr><th>策略</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>储能充放电</td><td>低谷(23:00-07:00)充电至SOC 90%，午间光伏高峰充电，晚高峰(18:00-21:00)放电</td></tr>
+        <tr><td>生产排程</td><td>重负荷工序向午间光伏高峰倾斜</td></tr>
+        <tr><td>需量控制</td><td>最大需量从 4.4MW 下探至 4.0MW 档位（需复核变压器约束）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="report-sign">
+    <div class="block"><div class="line"></div><div>编制：综合能源管理</div></div>
+    <div class="block"><div class="line"></div><div>审核：</div></div>
+  </div>
+  <div class="report-footer">河南明阳智慧能源有限公司 ｜ 本报告由能碳管理平台自动生成</div>
+</div>
+</body>
+</html>

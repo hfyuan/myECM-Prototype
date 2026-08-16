@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>厂区能源平衡表（能流分析）· 河南明阳</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<div class="report-toolbar">
+  <button class="btn-back" onclick="history.back()">返回</button>
+  <button class="btn-print" onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+<div class="report">
+  <div class="report-header">
+    <div class="org">河南明阳智慧能源有限公司</div>
+    <h1>厂区能源平衡表（2025年度）</h1>
+    <div class="meta">平衡校验：总表 = 各分表之和 ± 容差 ｜ 生成：能碳管理平台</div>
+  </div>
+  <div class="report-section">
+    <h2>一、能源输入</h2>
+    <table class="report-table">
+      <thead><tr><th>输入项</th><th class="num">数值（万kWh）</th><th class="num">占比</th></tr></thead>
+      <tbody>
+        <tr><td>外购网电</td><td class="num">650.01</td><td class="num">59.8%</td></tr>
+        <tr><td>光伏发电</td><td class="num">437.61</td><td class="num">40.2%</td></tr>
+        <tr><td><b>输入合计</b></td><td class="num"><b>1,087.62</b></td><td class="num"><b>100%</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="report-section">
+    <h2>二、能源分配与利用</h2>
+    <table class="report-table">
+      <thead><tr><th>去向</th><th class="num">数值（万kWh）</th><th class="num">占比</th></tr></thead>
+      <tbody>
+        <tr><td>总装车间</td><td class="num">~512</td><td class="num">47.1%</td></tr>
+        <tr><td>叶片车间</td><td class="num">~350</td><td class="num">32.2%</td></tr>
+        <tr><td>公用动力（锅炉房/空压机/空调）</td><td class="num">~158</td><td class="num">14.5%</td></tr>
+        <tr><td>办公宿舍</td><td class="num">~48</td><td class="num">4.4%</td></tr>
+        <tr><td>损耗与误差</td><td class="num">~19.6</td><td class="num">1.8%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="report-section">
+    <h2>三、重点环节识别</h2>
+    <table class="report-table">
+      <thead><tr><th>环节</th><th>问题</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>空压机系统</td><td>负载率偏低</td><td>错峰运行+变频改造，年节电8-12万kWh</td></tr>
+        <tr><td>锅炉房用电（二）</td><td>冬季负荷集中</td><td>与储能放电协同削峰填谷</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="report-sign">
+    <div class="block"><div class="line"></div><div>编制：能碳管理部</div></div>
+    <div class="block"><div class="line"></div><div>审核：</div></div>
+  </div>
+  <div class="report-footer">河南明阳智慧能源有限公司 ｜ 本平衡表由能碳管理平台自动生成</div>
+</div>
+</body>
+</html>

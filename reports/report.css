@@ -1,0 +1,53 @@
+/* ============================================================
+   模拟报告通用样式（reports/*.html 共用）
+   报告页面：A4 风格、可打印、仿正式文书排版
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", SimSun, serif;
+  background: #E8ECF3; color: #1F2A44; font-size: 14px;
+  padding: 24px;
+}
+.report {
+  max-width: 900px; margin: 0 auto; background: #fff;
+  padding: 48px 56px; box-shadow: 0 4px 24px rgba(15,34,68,0.12);
+  border-radius: 4px;
+}
+.report-header { text-align: center; border-bottom: 2px solid #0052D9; padding-bottom: 18px; margin-bottom: 28px; }
+.report-header .org { font-size: 15px; color: #33415C; letter-spacing: 2px; }
+.report-header h1 { font-size: 24px; color: #0052D9; margin: 8px 0 6px; letter-spacing: 1px; }
+.report-header .meta { font-size: 12px; color: #64748B; }
+.report-section { margin-bottom: 26px; }
+.report-section h2 {
+  font-size: 17px; color: #0052D9; border-left: 4px solid #0052D9;
+  padding-left: 10px; margin-bottom: 14px;
+}
+.report-section h3 { font-size: 14px; color: #1F2A44; margin: 12px 0 8px; }
+.report-section p { line-height: 1.8; color: #33415C; margin-bottom: 8px; text-align: justify; }
+.report-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+.report-table th, .report-table td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; }
+.report-table th { background: #F1F5F9; font-weight: 600; color: #33415C; white-space: nowrap; }
+.report-table td { color: #1F2A44; }
+.report-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.report-note { font-size: 12px; color: #64748B; line-height: 1.7; margin-top: 8px; }
+.report-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+.report-kpi .box { border: 1px solid #E2E8F2; border-radius: 8px; padding: 12px 14px; background: #F8FAFD; }
+.report-kpi .label { font-size: 12px; color: #64748B; margin-bottom: 4px; }
+.report-kpi .value { font-size: 20px; font-weight: 700; color: #0052D9; }
+.report-kpi .value .u { font-size: 12px; color: #64748B; font-weight: 400; }
+.report-sign { margin-top: 36px; display: flex; justify-content: space-between; font-size: 13px; color: #33415C; }
+.report-sign .block { text-align: center; }
+.report-sign .line { width: 200px; border-bottom: 1px solid #33415C; margin-top: 40px; margin-bottom: 6px; }
+.report-footer { text-align: center; font-size: 11px; color: #94A3B8; margin-top: 30px; border-top: 1px solid #E2E8F2; padding-top: 12px; }
+.report-toolbar { max-width: 900px; margin: 0 auto 16px; display: flex; gap: 10px; justify-content: flex-end; }
+.btn-print, .btn-back {
+  padding: 8px 20px; border-radius: 6px; font-size: 13px; cursor: pointer; border: none;
+}
+.btn-print { background: #0052D9; color: #fff; }
+.btn-back { background: #fff; color: #0052D9; border: 1px solid #0052D9; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; background: #E8F0FF; color: #0052D9; margin-left: 6px; }
+@media print {
+  body { background: #fff; padding: 0; }
+  .report { box-shadow: none; max-width: none; }
+  .report-toolbar { display: none; }
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能碳管理平台 · 大屏驾驶舱（信阳基地）</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="screen">
+  <div class="screen-header">
+    <div>
+      <div class="screen-title">明阳智慧能源集团 · 能碳管理平台</div>
+      <div class="screen-sub">河南明阳智慧能源有限公司（信阳基地）｜ 国家级零碳工厂示范</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:24px;">
+      <div style="text-align:right;">
+        <div style="font-size:12px;color:#7A8BA6;">源网荷储一体化 ｜ 5.92MWp光伏 · 3MW/6MWh储能</div>
+        <div class="header-time" id="clock">2026-08-15 14:32:00</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-body">
+    <!-- 左列：源侧 -->
+    <div style="display:flex;flex-direction:column;gap:14px;min-height:0;">
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">发电侧 <span class="tag">实时</span></div>
+        <div class="panel-body" style="display:flex;flex-direction:column;min-height:0;">
+          <div class="kpi-grid" style="grid-template-columns:1fr 1fr;margin-bottom:10px;flex:none;">
+            <div class="kpi-card">
+              <div class="label">光伏出力</div>
+              <div class="value">2.87<span class="unit">MW</span></div>
+              <div class="delta up">▲ 今日累计 1.20万kWh（真实日均）</div>
+            </div>
+            <div class="kpi-card">
+              <div class="label">储能 SOC</div>
+              <div class="value">76<span class="unit">%</span></div>
+              <div class="delta up">放电功率 0.9MW</div>
+            </div>
+          </div>
+          <div id="chartGen" style="flex:1;min-height:0;"></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#7A8BA6;margin-top:6px;flex:none;">
+            <span>今日发电 43,761 kWh</span><span>本月发电 63.93万kWh</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">充电桩 <span class="tag">实时</span></div>
+        <div class="panel-body">
+          <div class="kpi-card" style="margin-bottom:8px;">
+            <div class="label">在充桩数 / 总桩</div>
+            <div class="value">5<span class="unit">/ 8 台</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">今日充电量</div>
+            <div class="value">186<span class="unit">kWh</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中列：全景 -->
+    <div style="display:flex;flex-direction:column;gap:14px;min-height:0;">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+        <div class="kpi-card">
+          <div class="label">实时负荷</div>
+          <div class="value">4.12<span class="unit">MW</span></div>
+          <div class="delta down">▼ 峰谷差 4.44MW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">绿电自给率</div>
+          <div class="value">40.2<span class="unit">%</span></div>
+          <div class="delta up">▲ 较2024年 +4.6pct</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">今日减碳量</div>
+          <div class="value">12.0<span class="unit">tCO₂</span></div>
+          <div class="delta up">▲ 光伏+储能贡献（真实日均口径）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">碳排放进度</div>
+          <div class="value">62.3<span class="unit">%</span></div>
+          <div class="delta down">预算余量 1,446 tCO₂</div>
+        </div>
+      </div>
+
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">源网荷储 · 能流全景 <span class="tag">规划情景仿真</span></div>
+        <div class="panel-body" id="chartEnergyFlow" style="flex:1;min-height:0;"></div>
+      </div>
+
+      <div class="panel" style="flex:1.2;">
+        <div class="panel-title">24小时 光-储-荷 功率曲线 <span class="tag">典型日 · 规划情景仿真</span></div>
+        <div class="panel-body" id="chart24h" style="flex:1;min-height:0;"></div>
+        <div style="font-size:11px;color:#7A8BA6;padding-top:6px;flex:none;">
+          读图：储能曲线以 0 轴为界——上方为放电(绿)、下方为充电(紫)，凌晨放电补荷、午间光伏富余时充电蓄能。能量平衡：负荷 + 储能充电 + 弃电 = 下网功率 + 光伏 + 储能放电（8760 仿真，逐小时校验通过）。
+        </div>
+      </div>
+    </div>
+
+    <!-- 右列：碳与预警 -->
+    <div style="display:flex;flex-direction:column;gap:14px;min-height:0;">
+      <div class="panel" style="flex:1.3;">
+        <div class="panel-title">年度碳排放趋势 <span class="tag">2023–2025</span></div>
+        <div class="panel-body" style="display:flex;flex-direction:column;gap:10px;">
+          <div id="chartCarbon" style="flex:1;min-height:0;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none;">
+            <div class="kpi-card">
+              <div class="label">2025 碳排放总量</div>
+              <div class="value" style="font-size:20px;">3,833<span class="unit">tCO₂</span></div>
+              <div class="delta down">▼ 较2024年 -49.4%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="label">单位产品碳排</div>
+              <div class="value" style="font-size:20px;">10.74<span class="unit">tCO₂/台</span></div>
+              <div class="delta down">▼ 较2024年 -52.0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">实时预警</div>
+        <div class="panel-body" style="font-size:12px;display:flex;flex-direction:column;gap:8px;">
+          <div class="alert-bar">⚠ 叶片二厂西侧照明用电 6h 未上报（采集断线，待确认）</div>
+          <div class="alert-bar">⚠ 宿舍楼21# 用电量突变 +38%，已标记待人工复核</div>
+          <div style="color:#7A8BA6;padding:4px;">— 无超排放预警（距预算上限余量 28.6%）—</div>
+          <div style="color:#3DDC97;padding:4px;">✓ 今日上报批次 3/3 已确认，对账一致</div>
+        </div>
+      </div>
+      <div class="panel" style="flex:0.9;">
+        <div class="panel-title">关键设备状态</div>
+        <div class="panel-body" style="font-size:12px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;justify-content:space-between;"><span>1#主变 SZ11-50000/110</span><span class="badge ok">运行正常</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>空压机 001/002</span><span class="badge ok">运行正常</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>光伏逆变器（高压并网）</span><span class="badge ok">发电正常</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>储能 PCS</span><span class="badge ok">充放正常</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-footer">
+    <span>数据来源：源网荷储一体化系统 ｜ 能碳管理平台实时采集 ｜ 标注"规划情景仿真"的数据为8760小时仿真，非实际运行数据</span>
+    <span>
+      <a href="energy_query.html" style="color:#7A8BA6;text-decoration:none;margin-right:14px;">进入能耗查询</a>
+      <a href="group_dashboard.html" style="color:#7A8BA6;text-decoration:none;margin-right:14px;">集团归集驾驶舱</a>
+      <a href="index.html" style="color:#4DC9FF;text-decoration:none;">返回原型导航</a>
+    </span>
+  </div>
+</div>
+
+<script src="js/screen-nav.js"></script>
+<script>
+// 时钟
+function tick(){
+  var n = new Date();
+  var p = function(x){ return x<10 ? '0'+x : x; };
+  document.getElementById('clock').textContent =
+    n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+' '+p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());
+}
+setInterval(tick, 1000); tick();
+
+var axisStyle = { axisLine:{lineStyle:{color:'#3A5070'}}, axisLabel:{color:'#7A8BA6',fontSize:11}, splitLine:{lineStyle:{color:'rgba(58,80,112,0.25)'}} };
+var tipStyle = { backgroundColor:'#122242', borderColor:'rgba(77,201,255,0.4)', textStyle:{color:'#fff'} };
+
+/* 统一保存图表实例，窗口变化时重绘，避免固定高度溢出重叠 */
+var charts = [];
+
+// 发电侧日内功率
+charts.push(echarts.init(document.getElementById('chartGen')));
+charts[0].setOption({
+  grid:{left:36,right:8,top:18,bottom:20},
+  xAxis:{type:'category',data:Array.from({length:24},(_,i)=>i+':00'),axisLine:{lineStyle:{color:'#3A5070'}},axisLabel:{color:'#7A8BA6',fontSize:10,interval:3}},
+  yAxis:{type:'value',name:'MW',nameTextStyle:{color:'#7A8BA6'},axisLabel:{color:'#7A8BA6',fontSize:10},splitLine:{lineStyle:{color:'rgba(58,80,112,0.25)'}}},
+  series:[{type:'line',data:MY.typicalDay.pv.map(v=>v*0.92),smooth:true,symbol:'none',
+    lineStyle:{color:'#FFD666',width:2},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(255,214,102,0.35)'},{offset:1,color:'rgba(255,214,102,0.02)'}])}}]
+});
+
+// 能流桑基图
+charts.push(echarts.init(document.getElementById('chartEnergyFlow')));
+charts[1].setOption({
+  tooltip: tipStyle,
+  series:[{type:'sankey',left:0,right:120,top:8,bottom:8,nodeWidth:12,nodeGap:10,
+    label:{color:'#B8C4D9',fontSize:11},
+    lineStyle:{color:'gradient',opacity:0.35},
+    data:[
+      {name:'外购网电',itemStyle:{color:'#4DC9FF'}},
+      {name:'光伏发电',itemStyle:{color:'#FFD666'}},
+      {name:'总装车间',itemStyle:{color:'#0052D9'}},
+      {name:'叶片车间',itemStyle:{color:'#0052D9'}},
+      {name:'公用动力',itemStyle:{color:'#0052D9'}},
+      {name:'办公宿舍',itemStyle:{color:'#0052D9'}},
+      {name:'损耗',itemStyle:{color:'#E84026'}}
+    ],
+    links:[
+      /* 真实口径：外购650.01 + 光伏437.61 = 1087.62 万kWh（与能流分析页一致） */
+      {source:'外购网电',target:'总装车间',value:302},
+      {source:'外购网电',target:'叶片车间',value:206},
+      {source:'外购网电',target:'公用动力',value:104},
+      {source:'外购网电',target:'办公宿舍',value:38},
+      {source:'光伏发电',target:'总装车间',value:210},
+      {source:'光伏发电',target:'叶片车间',value:144},
+      {source:'光伏发电',target:'公用动力',value:54},
+      {source:'光伏发电',target:'办公宿舍',value:10},
+      {source:'光伏发电',target:'损耗',value:19.6}
+    ]}]
+});
+
+// 24h 光-储-荷
+charts.push(echarts.init(document.getElementById('chart24h')));
+charts[2].setOption({
+  tooltip: {
+    backgroundColor: '#122242', borderColor: 'rgba(77,201,255,0.4)', textStyle: { color: '#fff' },
+    formatter: function (p) {
+      var v = p.value;
+      if (p.seriesName === '储能（放+/充-）' && v !== null) {
+        return p.marker + p.seriesName + '<br/>' + p.name + '：' + (v > 0 ? '放电 ' : '充电 ') + Math.abs(v).toFixed(2) + ' MW';
+      }
+      return p.marker + p.seriesName + '<br/>' + p.name + '：' + v + ' MW';
+    }
+  },
+  legend:{textStyle:{color:'#B8C4D9',fontSize:11},top:0},
+  grid:{left:40,right:12,top:28,bottom:22},
+  xAxis:{type:'category',data:MY.typicalDay.hours,axisLine:{lineStyle:{color:'#3A5070'}},axisLabel:{color:'#7A8BA6',fontSize:10}},
+  yAxis:{type:'value',name:'MW',nameTextStyle:{color:'#7A8BA6'},axisLabel:{color:'#7A8BA6',fontSize:10},splitLine:{lineStyle:{color:'rgba(58,80,112,0.25)'}}},
+  series:[
+    {name:'负荷',type:'line',data:MY.typicalDay.load,smooth:true,symbol:'none',lineStyle:{color:'#4DC9FF',width:2}},
+    {name:'光伏',type:'line',data:MY.typicalDay.pv,smooth:true,symbol:'none',lineStyle:{color:'#FFD666',width:2}},
+    {
+      name:'储能（放+/充-）',type:'line',data:MY.typicalDay.storageNet,
+      smooth:true,symbol:'none',
+      lineStyle:{width:2.5},
+      itemStyle:{
+        color:function (p) {
+          return p.value >= 0 ? '#2FB86B' : '#B15CFF';
+        }
+      },
+      markLine:{
+        silent:true,symbol:'none',
+        lineStyle:{color:'rgba(255,255,255,0.35)',type:'dashed'},
+        label:{show:false},
+        data:[{yAxis:0}]
+      }
+    },
+    {name:'下网功率',type:'line',data:MY.typicalDay.grid,smooth:true,symbol:'none',lineStyle:{color:'#FF8800',width:2,type:'dashed'}}
+  ]
+});
+
+// 年度碳排放趋势
+charts.push(echarts.init(document.getElementById('chartCarbon')));
+charts[3].setOption({
+  tooltip: tipStyle,
+  grid:{left:44,right:12,top:16,bottom:22},
+  xAxis:{type:'category',data:['2023','2024','2025'],axisLine:{lineStyle:{color:'#3A5070'}},axisLabel:{color:'#7A8BA6',fontSize:11}},
+  yAxis:{type:'value',name:'tCO₂',nameTextStyle:{color:'#7A8BA6'},axisLabel:{color:'#7A8BA6',fontSize:10},splitLine:{lineStyle:{color:'rgba(58,80,112,0.25)'}}},
+  series:[{type:'bar',data:[4935.79,7581.24,3833.11],barWidth:34,
+    itemStyle:{borderRadius:[4,4,0,0],color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#2FB86B'},{offset:1,color:'#0052D9'}])},
+    label:{show:true,position:'top',color:'#B8C4D9',fontSize:11}}]
+});
+
+/* 窗口尺寸变化：所有图表跟随容器自适应重绘（消除溢出重叠） */
+var resizeTimer;
+window.addEventListener('resize', function () {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function () {
+    charts.forEach(function (c) { c.resize(); });
+  }, 100);
+});
+</script>
+</body>
+</html>

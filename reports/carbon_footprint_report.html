@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风力发电机组产品碳足迹报告 · 河南明阳</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<div class="report-toolbar">
+  <button class="btn-back" onclick="history.back()">返回</button>
+  <button class="btn-print" onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+<div class="report">
+  <div class="report-header">
+    <div class="org">河南明阳智慧能源有限公司</div>
+    <h1>风力发电机组产品碳足迹核算报告</h1>
+    <div class="meta">依据 GB/T 24067-2024、ISO 14067 ｜ 核算阶段：摇篮到大门 ｜ 报告编号：MY-XY-2025-CFP-001 ｜ 2026年2月</div>
+  </div>
+
+  <div class="report-section">
+    <h2>一、产品与核算范围</h2>
+    <table class="report-table">
+      <tr><th style="width:180px;">产品名称</th><td>风力发电机组（整机）</td><th style="width:160px;">2025年产量</th><td>154 台 / 181,313 t</td></tr>
+      <tr><th>功能单位</th><td>1 kg 产品</td><th>核算阶段</th><td>摇篮到大门（原材料获取+运输+生产）</td></tr>
+      <tr><th>核算标准</th><td colspan="3">GB/T 24067-2024《温室气体 产品碳足迹 量化要求和指南》、ISO 14067</td></tr>
+    </table>
+  </div>
+
+  <div class="report-section">
+    <h2>二、原材料获取阶段活动数据（2025年）</h2>
+    <table class="report-table">
+      <thead><tr><th>物料</th><th class="num">年用量</th><th>单位</th><th class="num">单台用量</th><th>供应商</th></tr></thead>
+      <tbody>
+        <tr><td>发电机</td><td class="num">1,965</td><td>t</td><td class="num">12.76 t/台</td><td>江苏宜兴华永</td></tr>
+        <tr><td>齿轮箱</td><td class="num">6,622</td><td>t</td><td class="num">43.00 t/台</td><td>株洲南方宇航</td></tr>
+        <tr><td>主轴</td><td class="num">2,464</td><td>t</td><td class="num">16.95 t/台</td><td>张家港广大特材</td></tr>
+        <tr><td>油漆</td><td class="num">1,548,606.5</td><td>mL</td><td class="num">—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="report-section">
+    <h2>三、原材料运输阶段（含排放因子）</h2>
+    <table class="report-table">
+      <thead><tr><th>物料</th><th>供应商</th><th class="num">运输距离(km)</th><th class="num">运输量(t·km)</th><th>运输方式</th><th class="num">排放因子(kgCO₂e/t·km)</th></tr></thead>
+      <tbody>
+        <tr><td>发电机</td><td>江苏宜兴华永</td><td class="num">539.8</td><td class="num">1,060,707</td><td>重卡</td><td class="num">0.049</td></tr>
+        <tr><td>齿轮箱</td><td>株洲南方宇航</td><td class="num">498.2</td><td class="num">3,299,080</td><td>重卡</td><td class="num">0.049</td></tr>
+        <tr><td>主轴</td><td>张家港广大特材</td><td class="num">602.8</td><td class="num">1,485,299</td><td>重卡</td><td class="num">0.049</td></tr>
+      </tbody>
+    </table>
+    <p class="report-note">运输因子说明：重卡 0.049、轻卡 0.083、铁路 0.01133、水运 0.00865 kgCO₂e/t·km（来源：《2025年度碳足迹数据汇总表》）。</p>
+  </div>
+
+  <div class="report-section">
+    <h2>四、核算结果与占比</h2>
+    <div class="report-kpi">
+      <div class="box"><div class="label">原材料获取阶段</div><div class="value">46%</div></div>
+      <div class="box"><div class="label">原材料运输阶段</div><div class="value">54%</div></div>
+      <div class="box"><div class="label">生产过程（待补录）</div><div class="value" style="color:#64748B;">—</div></div>
+      <div class="box"><div class="label">数据完成度</div><div class="value" style="color:#FF8800;">68%</div></div>
+    </div>
+    <table class="report-table">
+      <thead><tr><th>阶段</th><th>说明</th><th class="num">温室气体排放（kgCO₂当量）</th><th class="num">占比</th></tr></thead>
+      <tbody>
+        <tr><td>原材料获取</td><td>发电机/齿轮箱/主轴等（活动数据已归集）</td><td class="num">—（因子待关联）</td><td class="num">46%</td></tr>
+        <tr><td>原材料运输</td><td>发电机 1,060,707 t·km 等</td><td class="num">0.00158 / kg</td><td class="num">54%</td></tr>
+      </tbody>
+    </table>
+    <p class="report-note">注：运输阶段排放按声明单位（1kg 产品）累计 0.00158 kgCO₂当量/kg（= 5,845,086 t·km × 0.049 kgCO₂e/t·km ÷ 181,313,000 kg，实测计算）。原材料获取阶段排放因子待供应商数据交叉验证后完成全量核算。</p>
+  </div>
+
+  <div class="report-section">
+    <h2>五、结论与声明</h2>
+    <p>本报告核算范围为摇篮到大门，基于 2025 年活动数据与 GB/T 24067-2024 要求编制，支撑产品碳标识认证与下游客户碳数据披露。核算过程数据可经能碳管理平台三级溯源体系追溯。</p>
+  </div>
+
+  <div class="report-sign">
+    <div class="block"><div class="line"></div><div>编制：碳足迹核算组</div></div>
+    <div class="block"><div class="line"></div><div>审核：</div></div>
+    <div class="block"><div class="line"></div><div>批准：</div></div>
+  </div>
+  <div class="report-footer">河南明阳智慧能源有限公司 ｜ 本报告由能碳管理平台自动生成</div>
+</div>
+</body>
+</html>

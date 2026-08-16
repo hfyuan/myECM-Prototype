@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>供应商碳数据填报 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<style>
+  .form-card { max-width: 640px; margin: 40px auto; background: #fff; border-radius: 10px; padding: 28px 32px; box-shadow: 0 4px 20px rgba(15,34,68,0.08); }
+  .form-card h2 { font-size: 18px; color: #1F2A44; margin-bottom: 6px; }
+  .form-card .sub { font-size: 12px; color: #64748B; margin-bottom: 20px; }
+  .form-row { margin-bottom: 16px; }
+  .form-row label { display: block; font-size: 13px; color: #33415C; margin-bottom: 6px; }
+  .form-row select, .form-row input, .form-row textarea {
+    width: 100%; padding: 9px 12px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 14px; color: #1F2A44;
+  }
+  .form-row .hint { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+  .form-actions { display: flex; gap: 10px; margin-top: 22px; }
+  .tag-sm { font-size: 11px; color: #64748B; }
+</style>
+</head>
+<body style="background:#F2F5FA;">
+<div class="form-card">
+  <h2>供应商碳数据填报 <span class="badge info" style="margin-left:6px;">范围三 · 上游</span></h2>
+  <div class="sub">面向核心供应商（年供应额 ≥ 500万元）采集碳排放数据与产品碳足迹报告，经审核后归集入范围三核算</div>
+  <div class="form-row">
+    <label>供应商</label>
+    <select>
+      <option>江苏宜兴华永电机（发电机）</option>
+      <option>株洲南方宇航（齿轮箱）</option>
+      <option>张家港广大特材（主轴）</option>
+      <option>河南新强联（轴承）</option>
+      <option>其他</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label>数据年度</label>
+    <select><option>2025</option><option>2024</option><option>2023</option></select>
+  </div>
+  <div class="form-row">
+    <label>产品碳足迹报告（PDF）</label>
+    <input type="text" placeholder="点击选择文件（模拟）" onclick="this.value='碳足迹报告_2025.pdf（模拟文件）'">
+  </div>
+  <div class="form-row">
+    <label>碳排放数据（tCO₂e）</label>
+    <input type="text" placeholder="请输入年度排放数据">
+  </div>
+  <div class="form-row">
+    <label>能源消费数据（MWh / tce）</label>
+    <input type="text" placeholder="选填">
+  </div>
+  <div class="form-row">
+    <label>减碳目标（%）</label>
+    <input type="text" placeholder="如 10（相对基准年降幅目标）">
+    <div class="hint">纳入原辅料减碳目标管理，按年度跟踪达成率</div>
+  </div>
+  <div class="form-actions">
+    <button class="btn" style="flex:1;" onclick="alert('已提交：数据进入审核流程，审核通过后计入范围三上游核算。')">提交（待审核）</button>
+    <button class="btn" style="flex:1;background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="history.back()">取消</button>
+  </div>
+</div>
+</body>
+</html>

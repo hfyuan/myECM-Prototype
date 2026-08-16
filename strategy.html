@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能源消费分析与用能策略推荐 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="app-header">
+    <div class="app-logo">◈ 明阳能碳管理平台</div>
+    <nav class="app-nav" id="appNav"></nav>
+    <div class="app-user">信阳基地 · 能碳专员 ｜ 李工</div>
+  </div>
+
+  <div class="app-body light">
+    <div class="page-title">能源消费分析与用能策略推荐</div>
+    <div class="page-desc">用能结构、成本、能效多维分析 ｜ 输出削峰填谷、设备节能、清洁能源使用策略 ｜ "分析—建议—执行—验证"闭环</div>
+
+    <div class="stat-row">
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">2025 光伏自发自用占比</div>
+        <div class="value">40.24<span class="unit">%</span></div>
+        <div style="font-size:12px;color:#00A870;">▲ 目标持续提升</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">削峰填谷收益（2025估算）</div>
+        <div class="value">46.8<span class="unit">万元</span></div>
+        <div style="font-size:12px;color:#00A870;">储能+需量优化（与能效优化页口径一致）</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">待执行策略</div>
+        <div class="value">3<span class="unit">条</span></div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">策略执行闭环率</div>
+        <div class="value">86<span class="unit">%</span></div>
+        <div style="font-size:12px;color:#00A870;">分析→建议→执行→验证</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card">
+        <div class="card-title"><span>2025 年用能结构分析</span></div>
+        <div id="chartMix" class="chart chart-md"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>用电成本构成（2025 年 · 估算口径）</span></div>
+        <div id="chartCost" class="chart chart-md"></div>
+        <div style="font-size:12px;color:#64748B;margin-top:6px;">注：成本构成按 2025 年电价政策与需量表计估算（电度/需量/力调），用于策略收益量化演示；正式口径以财务结算为准。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>用能策略推荐列表</span></div>
+      <table>
+        <thead><tr><th>策略</th><th>类型</th><th>预期收益</th><th>执行状态</th><th>效果验证</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>储能"谷充峰放"策略：3MW/6MWh 储能按电价时段优化充放电</td>
+            <td>削峰填谷</td>
+            <td>年节约电费 ~30万元</td>
+            <td><span class="badge ok">已执行</span></td>
+            <td>峰段下网电量 ▼ 22%</td>
+          </tr>
+          <tr>
+            <td>空压机错峰运行 + 变频改造（001/002 负载率优化）</td>
+            <td>设备节能</td>
+            <td>年节电 8–12万kWh</td>
+            <td><span class="badge warn">建议中</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>空调机组温湿度分时策略（叶片车间）</td>
+            <td>运行优化</td>
+            <td>年节电 5–8万kWh</td>
+            <td><span class="badge ok">已执行</span></td>
+            <td>能效良好 ✓</td>
+          </tr>
+          <tr>
+            <td>提高光伏自消纳率：生产排程向午间光伏高峰倾斜</td>
+            <td>清洁能源</td>
+            <td>自消纳率 +3–5pct</td>
+            <td><span class="badge warn">建议中</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>新增 4MW 光伏 + 2MW/4MWh 储能并网消纳方案</td>
+            <td>清洁能源</td>
+            <td>绿电自给率 +12pct</td>
+            <td><span class="badge info">规划中</span></td>
+            <td>8760仿真已出</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:flex;gap:12px;margin-top:14px;">
+        <button class="btn" onclick="window.open('reports/strategy_report.html','_blank')">生成策略建议报告</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="alert('原型演示：策略建议已生成调度指令，待源网荷储系统确认执行（V1不直接控制）。')">策略关联调度指令（源网荷储）</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>历史策略效果对比（已执行策略闭环验证）</span></div>
+      <div id="chartStrategyEffect" class="chart chart-md"></div>
+      <div style="font-size:12px;color:#64748B;margin-top:6px;">闭环验证：已执行策略（储能削峰填谷/空调分时）执行前后指标对比；建议中与规划中策略待执行后纳入。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+var tip = {backgroundColor:'#fff',borderColor:'#0052D9',textStyle:{color:'#1F2A44'}};
+echarts.init(document.getElementById('chartMix')).setOption({
+  tooltip: tip,
+  series:[{type:'pie',radius:['38%','68%'],center:['50%','52%'],
+    label:{color:'#33415C',fontSize:12},labelLine:{lineStyle:{color:'#CBD5E1'}},
+    data:[
+      {value:40.24,name:'光伏自发自用',itemStyle:{color:'#FFD666'}},
+      {value:59.76,name:'外购网电',itemStyle:{color:'#0052D9'}}
+    ]}]
+});
+echarts.init(document.getElementById('chartCost')).setOption({
+  tooltip: tip,
+  grid:{left:56,right:16,top:20,bottom:24},
+  xAxis:{type:'category',data:['电度电费','需量电费','力调电费','其他'],axisLine:{lineStyle:{color:'#CBD5E1'}},axisLabel:{color:'#64748B'}},
+  yAxis:{type:'value',name:'万元',nameTextStyle:{color:'#64748B'},axisLabel:{color:'#64748B'},splitLine:{lineStyle:{color:'#E8EDF5'}}},
+  series:[{type:'bar',data:[68.2,21.4,6.8,3.6],barWidth:'45%',
+    itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#0052D9'},{offset:1,color:'#4DC9FF'}]),borderRadius:[4,4,0,0]},
+    label:{show:true,position:'top',color:'#0052D9'}}]
+});
+
+/* 历史策略效果对比（已执行策略闭环验证） */
+echarts.init(document.getElementById('chartStrategyEffect')).setOption({
+  tooltip: tip, legend:{top:0,textStyle:{color:'#33415C'}},
+  grid:{left:56,right:20,top:30,bottom:24},
+  xAxis:{type:'category',data:['峰段下网(MWh/日)','需量(MW)','光伏自消纳率(%)','月电费(万元)'],axisLine:{lineStyle:{color:'#CBD5E1'}},axisLabel:{color:'#64748B',fontSize:11}},
+  yAxis:{type:'value',name:'相对值',nameTextStyle:{color:'#64748B'},axisLabel:{color:'#64748B'},splitLine:{lineStyle:{color:'#E8EDF5'}}},
+  series:[
+    {name:'执行前',type:'bar',data:[4.21,4.40,86.0,268],barWidth:26,itemStyle:{color:'#CBD5E1',borderRadius:[4,4,0,0]},label:{show:true,position:'top',color:'#64748B',fontSize:10}},
+    {name:'执行后',type:'bar',data:[3.28,3.90,94.6,255],barWidth:26,itemStyle:{color:'#0052D9',borderRadius:[4,4,0,0]},label:{show:true,position:'top',color:'#0052D9',fontSize:10}}
+  ]
+});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

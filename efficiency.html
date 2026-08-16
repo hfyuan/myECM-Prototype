@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能效对标 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="app-header">
+    <div class="app-logo">◈ 明阳能碳管理平台</div>
+    <nav class="app-nav" id="appNav"></nav>
+    <div class="app-user">信阳基地 · 设备管理员 ｜ 陈工</div>
+  </div>
+
+  <div class="app-body light">
+    <div class="page-title">能效对标</div>
+    <div class="page-desc">对标标准：GB 20052（变压器）、GB 18613（电机）、GB 19153（空压机）、《工业重点领域能效标杆水平和基准水平》 ｜ 对标本底依据《设备能效评价表-通用》</div>
+
+    <div class="stat-row">
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">纳入对标设备</div>
+        <div class="value">7<span class="unit">台/套</span></div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">能效达标</div>
+        <div class="value">5<span class="unit">台/套</span></div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">节能装备应用占比</div>
+        <div class="value">100<span class="unit">%</span></div>
+        <div style="font-size:12px;color:#00A870;">零碳工厂方案口径 ✓</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">待核算设备</div>
+        <div class="value">2<span class="unit">台/套</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card">
+        <div class="card-title"><span>设备类别构成</span></div>
+        <div id="chartCat" class="chart chart-md"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>对标结果分布</span></div>
+        <div id="chartGrade" class="chart chart-md"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>主要用能设备能效对标明细</span></div>
+      <table>
+        <thead>
+          <tr><th>类别</th><th>设备名称</th><th>规格型号</th><th>关键参数</th><th>对标标准</th><th>对标结果</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>变压器</td><td>1#主变</td><td>SZ11-50000/110</td>
+            <td>空载33.92kW / 负载196.23kW</td><td>GB 20052</td><td>优于 2 级能效</td><td><span class="badge ok">达标</span></td>
+          </tr>
+          <tr>
+            <td>变压器</td><td>办公楼1号</td><td>SZ11-1250/10</td>
+            <td>1250kVA / 10kV</td><td>GB 20052</td><td>待补录损耗参数</td><td><span class="badge warn">待核算</span></td>
+          </tr>
+          <tr>
+            <td>变压器</td><td>办公楼2号</td><td>SZ11-800/10</td>
+            <td>800kVA / 10kV</td><td>GB 20052</td><td>待补录损耗参数</td><td><span class="badge warn">待核算</span></td>
+          </tr>
+          <tr>
+            <td>空压机</td><td>空压机001</td><td>MY-XY-S-KY-001</td>
+            <td>10m³/min · 0.8MPa · 55kW</td><td>GB 19153</td><td>机组比功率 55 达 2 级</td><td><span class="badge ok">达标</span></td>
+          </tr>
+          <tr>
+            <td>空压机</td><td>空压机002</td><td>MY-XY-S-KY-002</td>
+            <td>10m³/min · 0.8MPa · 55kW</td><td>GB 19153</td><td>机组比功率 55 达 2 级</td><td><span class="badge ok">达标</span></td>
+          </tr>
+          <tr>
+            <td>锅炉</td><td>蒸汽锅炉</td><td>YG-240/9.8-M18</td>
+            <td>240t/h · 效率89.39%</td><td>工业锅炉能效</td><td>优于节能水平</td><td><span class="badge ok">达标</span></td>
+          </tr>
+          <tr>
+            <td>冷水机组</td><td>溴化锂机组</td><td>RXZⅡ(130/68)-233</td>
+            <td>制冷量2330kW</td><td>GB/T 18430</td><td>待补充运行数据</td><td><span class="badge warn">待核算</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:flex;gap:12px;margin-top:14px;">
+        <button class="btn" onclick="window.open('reports/efficiency_report_2025.html','_blank')">导出对标报告</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="alert('原型演示：新增设备将自动建档并触发能效对标（联动功能14.6设备配置）。')">新增设备自动建档对标</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="alert('原型演示：将生成本年度能效领跑者申报支撑材料包。')">支撑能效"领跑者"申报</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var tip = {backgroundColor:'#fff',borderColor:'#0052D9',textStyle:{color:'#1F2A44'}};
+echarts.init(document.getElementById('chartCat')).setOption({
+  tooltip: tip,
+  series:[{type:'pie',radius:['35%','62%'],center:['50%','52%'],
+    label:{color:'#33415C',fontSize:12},labelLine:{lineStyle:{color:'#CBD5E1'}},
+    data:[
+      {value:3,name:'变压器',itemStyle:{color:'#0052D9'}},
+      {value:2,name:'空压机',itemStyle:{color:'#4DC9FF'}},
+      {value:1,name:'锅炉',itemStyle:{color:'#FFD666'}},
+      {value:1,name:'冷水机组',itemStyle:{color:'#2FB86B'}}
+    ]}]
+});
+echarts.init(document.getElementById('chartGrade')).setOption({
+  tooltip: tip,
+  series:[{type:'pie',radius:['35%','62%'],center:['50%','52%'],
+    label:{color:'#33415C',fontSize:12},labelLine:{lineStyle:{color:'#CBD5E1'}},
+    data:[
+      {value:5,name:'达标',itemStyle:{color:'#00A870'}},
+      {value:2,name:'待核算',itemStyle:{color:'#FF8800'}}
+    ]}]
+});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

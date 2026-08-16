@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>供应链碳管理 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="app-header">
+    <div class="app-logo">◈ 明阳能碳管理平台</div>
+    <nav class="app-nav" id="appNav"></nav>
+    <div class="app-user">信阳基地 · 供应链碳管理 ｜ 钱工</div>
+  </div>
+
+  <div class="app-body light">
+    <div class="page-title">供应链碳管理（范围三上游）</div>
+    <div class="page-desc">数据概览 ｜ 供应商数据填报 ｜ 原辅料产品管理 ｜ 原辅料减碳目标管理 ｜ 碳足迹数据详情 ｜ 与集团 SRM（OA/招标/SAP）协同</div>
+
+    <div class="stat-row">
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">核心供应商（年供应额≥500万）</div>
+        <div class="value">12<span class="unit">家</span></div>
+        <div style="font-size:12px;color:#00A870;">3家已完成碳数据报送</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">已填报碳数据供应商</div>
+        <div class="value">3<span class="unit">家</span></div>
+        <div style="font-size:12px;color:#FF8800;">目标年内 100% 覆盖</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">范围三上游占比（估算）</div>
+        <div class="value">62<span class="unit">%</span></div>
+        <div style="font-size:12px;color:#00A870;">原材料为主</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">减碳目标达成</div>
+        <div class="value">2<span class="unit">/3 家</span></div>
+        <div style="font-size:12px;color:#00A870;">按年度目标</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card">
+        <div class="card-title"><span>供应商碳数据填报状态</span></div>
+        <div id="chartSuppliers" class="chart chart-md"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>核心供应商范围三碳排（已报送）</span></div>
+        <div id="chartScope3" class="chart chart-md"></div>
+        <div style="font-size:12px;color:#64748B;margin-top:6px;">估算口径：年用量（发电机1,965t/齿轮箱6,622t/主轴2,464t）× 材料碳强度 1.9 tCO₂e/t；正式值以供应商碳足迹报告为准。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>核心供应商碳数据明细</span></div>
+      <table>
+        <thead><tr><th>供应商</th><th>供应物料</th><th>2025 年供应额</th><th>填报状态</th><th>碳足迹报告</th><th>减碳目标达成</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#" style="color:#0052D9;" onclick="openSupplier('江苏宜兴华永电机','发电机','≥500万','已报送','已提交 ✓','达标',3734); return false;">江苏宜兴华永电机</a></td><td>发电机</td><td>≥500万</td><td><span class="badge ok">已报送</span></td><td>已提交 ✓</td><td><span class="badge ok">达标</span></td></tr>
+          <tr><td><a href="#" style="color:#0052D9;" onclick="openSupplier('株洲南方宇航','齿轮箱','≥500万','已报送','已提交 ✓','达标',12582); return false;">株洲南方宇航</a></td><td>齿轮箱</td><td>≥500万</td><td><span class="badge ok">已报送</span></td><td>已提交 ✓</td><td><span class="badge ok">达标</span></td></tr>
+          <tr><td><a href="#" style="color:#0052D9;" onclick="openSupplier('张家港广大特材','主轴','≥500万','已报送','已提交 ✓','推进中',4682); return false;">张家港广大特材</a></td><td>主轴</td><td>≥500万</td><td><span class="badge ok">已报送</span></td><td>已提交 ✓</td><td><span class="badge warn">推进中</span></td></tr>
+          <tr><td>河南新强联</td><td>轴承</td><td>≥500万</td><td><span class="badge warn">待填报</span></td><td>—</td><td>—</td></tr>
+          <tr><td>其他 8 家</td><td>—</td><td>≥500万</td><td><span class="badge warn">待发起</span></td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:12px;color:#64748B;margin-top:6px;">点击已报送供应商名称可下钻查看其碳足迹详情、填报记录与减碳目标进度。</div>
+      <div style="display:flex;gap:12px;margin-top:14px;">
+        <button class="btn" onclick="location.href='supplier_form.html'">发起供应商碳数据填报</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="alert('原型演示：从集团SRM（含OA/招标/SAP集成）同步供应商主数据。')">同步 SRM 供应商主数据</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="window.open('reports/carbon_footprint_report.html','_blank')">下游客户碳足迹数据提供</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>原辅料减碳目标管理（示例）</span></div>
+      <table>
+        <thead><tr><th>物料</th><th>基准年碳足迹</th><th>目标年</th><th>目标降幅</th><th>当前进度</th></tr></thead>
+        <tbody>
+          <tr><td>齿轮箱</td><td>基准（2024）</td><td>2027</td><td>-10%</td><td><span class="badge ok">-6.5% 达标中</span></td></tr>
+          <tr><td>发电机</td><td>基准（2024）</td><td>2027</td><td>-8%</td><td><span class="badge ok">-7.1% 达标中</span></td></tr>
+          <tr><td>主轴</td><td>基准（2024）</td><td>2027</td><td>-8%</td><td><span class="badge warn">-3.2% 需加速</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+var tip = {backgroundColor:'#fff',borderColor:'#0052D9',textStyle:{color:'#1F2A44'}};
+echarts.init(document.getElementById('chartSuppliers')).setOption({
+  tooltip: tip,
+  series:[{type:'pie',radius:['36%','66%'],center:['50%','52%'],
+    label:{color:'#33415C',fontSize:12},labelLine:{lineStyle:{color:'#CBD5E1'}},
+    data:[
+      {value:3,name:'已报送',itemStyle:{color:'#00A870'}},
+      {value:1,name:'待填报',itemStyle:{color:'#FF8800'}},
+      {value:8,name:'待发起',itemStyle:{color:'#CBD5E1'}}
+    ]}]
+});
+echarts.init(document.getElementById('chartScope3')).setOption({
+  tooltip: tip,
+  grid:{left:56,right:16,top:20,bottom:24},
+  xAxis:{type:'category',data:['发电机','齿轮箱','主轴'],axisLine:{lineStyle:{color:'#CBD5E1'}},axisLabel:{color:'#64748B'}},
+  yAxis:{type:'value',name:'tCO₂e',nameTextStyle:{color:'#64748B'},axisLabel:{color:'#64748B'},splitLine:{lineStyle:{color:'#E8EDF5'}}},
+  series:[{type:'bar',data:[3734,12582,4682],barWidth:'45%',
+    itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#0052D9'},{offset:1,color:'#4DC9FF'}]),borderRadius:[4,4,0,0]},
+    label:{show:true,position:'top',color:'#0052D9',fontSize:10}}]
+});
+
+/* 供应商下钻弹窗（PRD 功能10：支持下钻至单供应商） */
+function openSupplier(name, material, amount, status, report, target, scope3) {
+  var overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,34,68,0.55);z-index:600;display:flex;align-items:center;justify-content:center;';
+  var progress = target === '达标' ? '100%' : '62%';
+  overlay.innerHTML =
+    '<div style="background:#fff;border-radius:12px;max-width:560px;width:92%;max-height:85vh;overflow:auto;padding:22px 26px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+    '<div style="font-size:16px;font-weight:700;color:#1F2A44;">供应商明细：' + name + '</div>' +
+    '<span style="cursor:pointer;font-size:20px;color:#64748B;" onclick="this.parentNode.parentNode.parentNode.remove()">✕</span></div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin-bottom:12px;">' +
+    '<div style="background:#F1F5F9;border-radius:8px;padding:8px 10px;">供应物料：' + material + '</div>' +
+    '<div style="background:#F1F5F9;border-radius:8px;padding:8px 10px;">供应额：' + amount + '</div>' +
+    '<div style="background:#F1F5F9;border-radius:8px;padding:8px 10px;">填报状态：' + status + '</div>' +
+    '<div style="background:#F1F5F9;border-radius:8px;padding:8px 10px;">范围三碳排：' + scope3.toLocaleString() + ' tCO₂e</div>' +
+    '</div>' +
+    '<div style="font-size:13px;font-weight:600;color:#33415C;margin-bottom:6px;">碳足迹报告：' + report + '</div>' +
+    '<div style="font-size:13px;color:#33415C;margin-bottom:6px;">减碳目标达成：' + progress + '</div>' +
+    '<div style="background:#E8F0FF;border-radius:8px;padding:10px 12px;font-size:12px;color:#33415C;line-height:1.8;">' +
+    '审核流程：供应商填报 → 平台审核 → 归集入范围三核算 → 年度目标跟踪<br>' +
+    '数据关联：原材料运输数据（' + material + ' 年用量 × 1.9 tCO₂e/t 估算）' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;margin-top:14px;">' +
+    '<button class="btn" style="flex:1;" onclick="alert(\'原型演示：查看该供应商碳足迹报告详情（LCA数据）。\')">查看碳足迹报告</button>' +
+    '<button class="btn" style="flex:1;background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="this.parentNode.parentNode.parentNode.remove()">关闭</button></div>' +
+    '</div>';
+  overlay.onclick = function (e) { if (e.target === overlay) overlay.remove(); };
+  document.body.appendChild(overlay);
+}
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

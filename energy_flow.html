@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能流分析 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="app-header">
+    <div class="app-logo">◈ 明阳能碳管理平台</div>
+    <nav class="app-nav" id="appNav"></nav>
+    <div class="app-user">信阳基地 · 能碳专员 ｜ 李工</div>
+  </div>
+
+  <div class="app-body light">
+    <div class="page-title">能流分析</div>
+    <div class="page-desc">桑基图能源平衡表 ｜ 能源输入 → 转换 → 分配 → 利用全过程 ｜ 识别损耗较高、能效偏低的重点环节</div>
+
+    <div class="card">
+      <div class="card-title"><span>厂区电力能流桑基图（2025年度，单位：万kWh）</span></div>
+      <div id="chartSankey" class="chart" style="height:420px;"></div>
+      <div style="font-size:12px;color:#64748B;margin-top:10px;">说明：电力自"外购网电 + 光伏发电 + 储能放电"输入，经厂区配电网分配至总装、叶片、公用动力、办公宿舍等环节；输入输出满足平衡校验（总输入 ≈ 总利用 + 损耗）。</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card">
+        <div class="card-title"><span>能源平衡表（2025 年度）</span></div>
+        <table>
+          <thead><tr><th>项目</th><th>数值（万kWh）</th><th>占比</th></tr></thead>
+          <tbody>
+            <tr><td>外购网电</td><td>650.01</td><td>59.8%</td></tr>
+            <tr><td>光伏发电</td><td>437.61</td><td>40.2%</td></tr>
+            <tr><td>储能放电</td><td>—</td><td>—</td></tr>
+            <tr><td style="color:#0052D9;"><b>输入合计</b></td><td style="color:#0052D9;"><b>1,087.62</b></td><td style="color:#0052D9;"><b>100%</b></td></tr>
+            <tr><td>总装车间</td><td>~512</td><td>47.1%</td></tr>
+            <tr><td>叶片车间</td><td>~350</td><td>32.2%</td></tr>
+            <tr><td>公用动力（锅炉房/空压机/空调）</td><td>~158</td><td>14.5%</td></tr>
+            <tr><td>办公宿舍</td><td>~48</td><td>4.4%</td></tr>
+            <tr><td style="color:#E84026;"><b>损耗与误差</b></td><td style="color:#E84026;"><b>~19.6</b></td><td style="color:#E84026;"><b>1.8%</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>重点环节识别（能效优化建议）</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:#FFF4E6;border:1px solid #FFD9A8;border-radius:8px;padding:12px;">
+            <div style="font-weight:600;color:#E8590C;margin-bottom:4px;">公用动力 · 空压机系统</div>
+            <div style="font-size:12px;color:#33415C;">空压机 001/002 运行负载率偏低，建议错峰运行 + 变频改造，预计年节电 8–12万kWh</div>
+          </div>
+          <div style="background:#FFF4E6;border:1px solid #FFD9A8;border-radius:8px;padding:12px;">
+            <div style="font-weight:600;color:#E8590C;margin-bottom:4px;">锅炉房用电（二）</div>
+            <div style="font-size:12px;color:#33415C;">冬季负荷集中，建议与储能放电时段协同，削峰填谷降低需量电费</div>
+          </div>
+          <div style="background:#EBF7F0;border:1px solid #BFE3D0;border-radius:8px;padding:12px;">
+            <div style="font-weight:600;color:#00A870;margin-bottom:4px;">叶片车间 · 空调机组</div>
+            <div style="font-size:12px;color:#33415C;">已按温湿度分时策略运行，能效良好 ✓</div>
+          </div>
+        </div>
+        <button class="btn" style="width:100%;margin-top:12px;" onclick="window.open('reports/optimization_report.html','_blank')">生成《能效平衡与优化策略建议》</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var tip = {backgroundColor:'#fff',borderColor:'#0052D9',textStyle:{color:'#1F2A44'}};
+echarts.init(document.getElementById('chartSankey')).setOption({
+  tooltip: tip,
+  series:[{type:'sankey',left:40,right:160,top:10,bottom:10,nodeWidth:16,nodeGap:14,
+    draggable:true,
+    label:{color:'#1F2A44',fontSize:12},
+    lineStyle:{color:'gradient',opacity:0.32,curveness:0.5},
+    data:[
+      {name:'外购网电',itemStyle:{color:'#4DC9FF'}},
+      {name:'光伏发电',itemStyle:{color:'#FFD666'}},
+      {name:'总装车间',itemStyle:{color:'#0052D9'}},
+      {name:'叶片车间',itemStyle:{color:'#0052D9'}},
+      {name:'公用动力',itemStyle:{color:'#0052D9'}},
+      {name:'办公宿舍',itemStyle:{color:'#0052D9'}},
+      {name:'损耗',itemStyle:{color:'#E84026'}}
+    ],
+    links:[
+      /* 输入：外购 650.01 + 光伏 437.61 = 1087.62 万kWh（与平衡表一致） */
+      {source:'外购网电',target:'总装车间',value:302},
+      {source:'外购网电',target:'叶片车间',value:206},
+      {source:'外购网电',target:'公用动力',value:104},
+      {source:'外购网电',target:'办公宿舍',value:38},
+      {source:'光伏发电',target:'总装车间',value:210},
+      {source:'光伏发电',target:'叶片车间',value:144},
+      {source:'光伏发电',target:'公用动力',value:54},
+      {source:'光伏发电',target:'办公宿舍',value:10},
+      {source:'光伏发电',target:'损耗',value:19.6}
+      /* 分配：总装512 + 叶片350 + 公用158 + 办公48 + 损耗19.6 = 1087.6 */
+    ]}]
+});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

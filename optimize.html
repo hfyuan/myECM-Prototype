@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能效平衡与优化 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="app-header">
+    <div class="app-logo">◈ 明阳能碳管理平台</div>
+    <nav class="app-nav" id="appNav"></nav>
+    <div class="app-user">信阳基地 · 综合能源管理 ｜ 周工</div>
+  </div>
+
+  <div class="app-body light">
+    <div class="page-title">能效平衡与优化（光储荷协同调度）</div>
+    <div class="page-desc">大数据/AI 优化设备运行参数 ｜ 储能充放电策略 ｜ 能源综合平衡与优化调度 ｜ 与源网荷储一体化系统联动（V1 输出策略建议，控制由原系统执行）</div>
+
+    <div class="stat-row">
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">优化后排峰需量</div>
+        <div class="value">3.9<span class="unit">MW</span></div>
+        <div style="font-size:12px;color:#00A870;">▼ 较优化前 -11.4%</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">年节约需量电费</div>
+        <div class="value">16.8<span class="unit">万元</span></div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">光伏自消纳率（优化后）</div>
+        <div class="value">94.6<span class="unit">%</span></div>
+        <div style="font-size:12px;color:#00A870;">▲ 弃光率降至 5.4%</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">调度执行状态</div>
+        <div class="value" style="font-size:18px;">储能 3MW/6MWh</div>
+        <div style="font-size:12px;color:#00A870;">智能微网控制器在线 ✓</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>典型日 光-储-荷 优化调度前后对比</span><span class="tag">规划情景仿真</span></div>
+      <div id="chartOpt" class="chart chart-lg"></div>
+      <div style="font-size:12px;color:#64748B;margin-top:8px;">基于 8760 小时负荷数据仿真（新增 4MW 光伏 + 3MW/6MWh 储能规划情景）：优化策略将午间光伏富余电量存入储能，晚高峰放电，降低下网峰值。</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card">
+        <div class="card-title"><span>储能充放电策略（24h · SOC取8760真实仿真）</span></div>
+        <div id="chartStorage" class="chart chart-md"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>优化前后关键指标对比</span></div>
+        <table>
+          <thead><tr><th>指标</th><th>优化前</th><th>优化后</th><th>变化</th></tr></thead>
+          <tbody>
+            <tr><td>峰段下网电量</td><td>4.21 MWh/日</td><td>3.28 MWh/日</td><td style="color:#00A870;">▼ -22.1%</td></tr>
+            <tr><td>峰段最大需量</td><td>4.40 MW</td><td>3.90 MW</td><td style="color:#00A870;">▼ -11.4%</td></tr>
+            <tr><td>光伏自消纳率</td><td>86.0%</td><td>94.6%</td><td style="color:#00A870;">▲ +8.6pct</td></tr>
+            <tr><td>弃光率</td><td>14.0%</td><td>5.4%</td><td style="color:#00A870;">▼ -8.6pct</td></tr>
+            <tr><td>预计年节约电费</td><td>—</td><td>~46.8 万元</td><td style="color:#00A870;">—</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:12px;color:#64748B;margin-top:8px;">注：对比表与左侧曲线均为规划情景仿真（8760 数据 + 优化模型），峰段下网 -22.1%、自消纳率 +8.6pct 为优化前后模拟结果，非实际运行值。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>优化调度建议（待确认执行）</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div style="background:#EBF7F0;border:1px solid #BFE3D0;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#00A870;margin-bottom:4px;">① 储能充放电</div>
+          <div style="font-size:12px;color:#33415C;">低谷(23:00-07:00)充电至SOC 90%，午间光伏高峰(11:00-14:00)充电，晚高峰(18:00-21:00)放电</div>
+        </div>
+        <div style="background:#EBF7F0;border:1px solid #BFE3D0;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#00A870;margin-bottom:4px;">② 生产排程</div>
+          <div style="font-size:12px;color:#33415C;">重负荷工序（总装吊装/测试）向午间光伏高峰倾斜，提高自消纳</div>
+        </div>
+        <div style="background:#FFF4E6;border:1px solid #FFD9A8;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#E8590C;margin-bottom:4px;">③ 需量控制</div>
+          <div style="font-size:12px;color:#33415C;">建议将厂区最大需量从 4.4MW 下探至 4.0MW 档位，需复核变压器运行约束</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:14px;">
+        <button class="btn" onclick="alert('原型演示：该操作将在正式系统中执行（下发调度策略建议（源网荷储系统））。')">下发调度策略建议（源网荷储系统）</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="window.open('reports/optimization_report.html','_blank')">查看效果验证报告</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var tip = {backgroundColor:'#fff',borderColor:'#0052D9',textStyle:{color:'#1F2A44'}};
+// 优化前后：负荷 vs 优化后下网
+var h = MY.typicalDay.hours;
+var load = MY.typicalDay.load;
+var gridOpt = MY.typicalDay.grid.map(function(v){ return Math.max(0, v * 0.78); }); // 优化后下网示意
+echarts.init(document.getElementById('chartOpt')).setOption({
+  tooltip: tip, legend:{top:0,textStyle:{color:'#33415C'}},
+  grid:{left:52,right:16,top:30,bottom:24},
+  xAxis:{type:'category',data:h,axisLine:{lineStyle:{color:'#CBD5E1'}},axisLabel:{color:'#64748B'}},
+  yAxis:{type:'value',name:'MW',nameTextStyle:{color:'#64748B'},axisLabel:{color:'#64748B'},splitLine:{lineStyle:{color:'#E8EDF5'}}},
+  series:[
+    {name:'负荷',type:'line',data:load,smooth:true,symbol:'none',lineStyle:{color:'#0052D9',width:2}},
+    {name:'优化前下网',type:'line',data:MY.typicalDay.grid,smooth:true,symbol:'none',lineStyle:{color:'#E84026',width:2,type:'dashed'}},
+    {name:'优化后下网',type:'line',data:gridOpt,smooth:true,symbol:'none',lineStyle:{color:'#00A870',width:2}},
+    {name:'光伏',type:'line',data:MY.typicalDay.pv,smooth:true,symbol:'none',lineStyle:{color:'#FFD666',width:2}}
+  ]
+});
+// 储能SOC与充放电（取8760真实SOC：仿真SOC值0-10.6按容量10.6标定换算为%）
+var socRaw = [9.7,7.9,6.4,4.5,3.0,1.1,0,0,0,2.3,2.3,2.3,5.1,8.2,10.6,10.6,10.6,10.6,10.6,10.6,10.6,10.6,10.6,10.6];
+var soc = socRaw.map(function (v) { return +(v / 10.6 * 100).toFixed(1); });
+var chg = MY.typicalDay.storage.map(function(v){ return v; });
+echarts.init(document.getElementById('chartStorage')).setOption({
+  tooltip: tip, legend:{top:0,textStyle:{color:'#33415C'}},
+  grid:{left:48,right:16,top:30,bottom:24},
+  xAxis:{type:'category',data:h,axisLine:{lineStyle:{color:'#CBD5E1'}},axisLabel:{color:'#64748B'}},
+  yAxis:[
+    {type:'value',name:'MW',nameTextStyle:{color:'#64748B'},axisLabel:{color:'#64748B'},splitLine:{lineStyle:{color:'#E8EDF5'}}},
+    {type:'value',name:'SOC%',max:100,min:0,nameTextStyle:{color:'#64748B'},axisLabel:{color:'#64748B'},splitLine:{show:false}}
+  ],
+  series:[
+    {name:'储能放电',type:'bar',data:chg,itemStyle:{color:'#00A870'}},
+    {name:'储能SOC',type:'line',yAxisIndex:1,data:soc,smooth:true,symbol:'none',lineStyle:{color:'#FF8800',width:2}}
+  ]
+});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品碳足迹核算 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="app-header">
+    <div class="app-logo">◈ 明阳能碳管理平台</div>
+    <nav class="app-nav" id="appNav"></nav>
+    <div class="app-user">信阳基地 · 碳足迹核算员 ｜ 王工</div>
+  </div>
+
+  <div class="app-body light">
+    <div class="page-title">产品碳足迹核算（风力发电机组）</div>
+    <div class="page-desc">全生命周期 LCA ｜ 依据 GB/T 24067、ISO 14067 ｜ 核算阶段：摇篮到大门 ｜ 2025 年总产量 181,313t（154台整机）</div>
+
+    <div class="stat-row">
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">整机碳足迹（核算中）</div>
+        <div class="value" style="font-size:18px;">按 1kg 产品口径累计</div>
+        <div style="font-size:12px;color:#00A870;">原材料+运输阶段已归集</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">核算范围</div>
+        <div class="value" style="font-size:18px;">摇篮到大门</div>
+        <div style="font-size:12px;color:#64748B;">GB/T 24067 / ISO 14067</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">数据完成度</div>
+        <div class="value">68<span class="unit">%</span></div>
+        <div style="font-size:12px;color:#FF8800;">原材料/运输已录入，生产过程待补</div>
+      </div>
+      <div class="card stat-box" style="margin-bottom:0;">
+        <div class="label">碳标识认证</div>
+        <div class="value" style="font-size:18px;">规划中</div>
+        <div style="font-size:12px;color:#00A870;">报告生成后启动</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:16px;">
+      <div class="card">
+        <div class="card-title"><span>LCA 各阶段排放构成（原材料+运输，已归集）</span></div>
+        <div id="chartLca" class="chart chart-md"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>原材料获取阶段（2025 年）</span></div>
+        <table>
+          <thead><tr><th>物料</th><th>年用量</th><th>单台用量</th><th>供应商</th></tr></thead>
+          <tbody>
+            <tr><td>发电机</td><td>1,965 t</td><td>12.76 t/台</td><td>江苏宜兴华永</td></tr>
+            <tr><td>齿轮箱</td><td>6,622 t</td><td>43.00 t/台</td><td>株洲南方宇航</td></tr>
+            <tr><td>主轴</td><td>2,464 t</td><td>16.95 t/台</td><td>张家港广大特材</td></tr>
+            <tr><td>油漆</td><td>154.86万mL</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>原材料运输阶段（2025 年，含运输因子）</span></div>
+      <table>
+        <thead><tr><th>物料</th><th>供应商</th><th>运输距离(km)</th><th>运输量(t·km)</th><th>运输方式</th><th>排放因子</th></tr></thead>
+        <tbody>
+          <tr><td>发电机</td><td>江苏宜兴华永</td><td>539.8</td><td>1,060,707</td><td>重卡</td><td>0.049 kgCO₂e/t·km</td></tr>
+          <tr><td>齿轮箱</td><td>株洲南方宇航</td><td>498.2</td><td>3,299,080</td><td>重卡</td><td>0.049 kgCO₂e/t·km</td></tr>
+          <tr><td>主轴</td><td>张家港广大特材</td><td>602.8</td><td>1,485,299</td><td>重卡</td><td>0.049 kgCO₂e/t·km</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:12px;color:#64748B;margin-top:10px;">因子说明：重卡 0.049、轻卡 0.083、铁路 0.01133、水运 0.00865 kgCO₂e/t·km（来源：《2025年度碳足迹数据汇总表》备注）。核算过程留痕，可溯源至原始填报。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>核算流程与报告</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+        <div style="background:#F5F8FC;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:4px;">① 数据归集</div>
+          <div style="font-size:12px;color:#33415C;">原材料/能源/运输活动数据（汇总表导入）</div>
+        </div>
+        <div style="background:#F5F8FC;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:4px;">② LCA建模</div>
+          <div style="font-size:12px;color:#33415C;">GB/T 24067 环节模型 + 本土化因子库</div>
+        </div>
+        <div style="background:#F5F8FC;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:4px;">③ 核算与交叉验证</div>
+          <div style="font-size:12px;color:#33415C;">供应商实际排放数据校验（扩展）</div>
+        </div>
+        <div style="background:#F5F8FC;border-radius:8px;padding:12px;">
+          <div style="font-weight:600;color:#0052D9;margin-bottom:4px;">④ 报告与标识</div>
+          <div style="font-size:12px;color:#33415C;">碳足迹报告生成、碳标识认证支撑</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:14px;">
+        <button class="btn" onclick="window.open('reports/carbon_footprint_report.html','_blank')">生成碳足迹报告</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="alert('原型演示：将供应商实际排放数据与LCA模型交叉验证（华永/南方宇航/广大特材）。')">与供应商数据交叉验证</button>
+        <button class="btn" style="background:#fff;color:#0052D9;border:1px solid #0052D9;" onclick="alert('原型演示：支持导入原材料/能源/运输活动数据（Excel模板）。')">导入补充数据</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var tip = {backgroundColor:'#fff',borderColor:'#0052D9',textStyle:{color:'#1F2A44'}};
+echarts.init(document.getElementById('chartLca')).setOption({
+  tooltip: tip,
+  series:[{type:'pie',radius:['36%','66%'],center:['50%','52%'],
+    label:{color:'#33415C',fontSize:12},labelLine:{lineStyle:{color:'#CBD5E1'}},
+    data:[
+      {value:46,name:'原材料获取',itemStyle:{color:'#0052D9'}},
+      {value:54,name:'原材料运输',itemStyle:{color:'#4DC9FF'}},
+      {value:0,name:'生产过程（待补录）',itemStyle:{color:'#E2E8F2'}}
+    ]}]
+});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

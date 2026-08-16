@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>集团归集中心驾驶舱 · 能碳管理平台</title>
+<link rel="stylesheet" href="css/prototype.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/factories.js"></script>
+<script src="js/china_map.js"></script>
+<style>
+  /* 集团驾驶舱专用布局：KPI 横条 + 地图主导 + 底部三图 */
+  .g-kpi-row { grid-column: 1 / 4; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .g-map-panel { grid-column: 2 / 3; grid-row: 2 / 3; }
+  .g-bottom-row { grid-column: 1 / 4; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .g-map-body { height: 100%; min-height: 400px; }
+  .g-bottom-chart { height: 170px; }
+  .g-left-col, .g-right-col { display: flex; flex-direction: column; gap: 14px; }
+  .g-kpi-card { padding: 10px 14px; }
+  .g-kpi-card .label { font-size: 11px; }
+  .g-kpi-card .value { font-size: 20px; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="screen-header">
+    <div>
+      <div class="screen-title">明阳智慧能源集团 · 能碳管理平台（集团归集中心）</div>
+      <div class="screen-sub">29 个生产基地统一数据归集 ｜ 光伏装机 28.21MW ｜ 2025 光伏发电 2,476 万kWh ｜ 统一字典·对标考核</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:24px;">
+      <div style="text-align:right;">
+        <div style="font-size:12px;color:#7A8BA6;">数据上送状态：29/29 厂 ｜ 今日批次 28/29 已确认（阳江断线）</div>
+        <div class="header-time" id="clock2">2026-08-15 14:32:00</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-body" style="grid-template-columns:280px 1fr 340px; grid-template-rows:auto 1fr auto;">
+    <!-- ============ 第一行：集团 KPI 横条（跨全宽） ============ -->
+    <div class="g-kpi-row">
+      <div class="kpi-card g-kpi-card">
+        <div class="label">生产基地</div>
+        <div class="value">29<span class="unit">个（含海外1）</span></div>
+        <div class="delta up">清单口径</div>
+      </div>
+      <div class="kpi-card g-kpi-card">
+        <div class="label">光伏总装机</div>
+        <div class="value">28.21<span class="unit">MW</span></div>
+        <div class="delta up">源表口径</div>
+      </div>
+      <div class="kpi-card g-kpi-card">
+        <div class="label">2025 光伏发电</div>
+        <div class="value">2,476<span class="unit">万kWh</span></div>
+        <div class="delta up">▲ 9 基地并网</div>
+      </div>
+      <div class="kpi-card g-kpi-card">
+        <div class="label">零碳工厂进度</div>
+        <div class="value">12<span class="unit">/29 厂</span></div>
+        <div class="delta up">已申报/在建</div>
+      </div>
+      <div class="kpi-card g-kpi-card">
+        <div class="label">集团综合能耗(2025)</div>
+        <div class="value">26.4<span class="unit">万tce</span></div>
+        <div class="delta down">▼ 待各厂接入</div>
+      </div>
+      <div class="kpi-card g-kpi-card">
+        <div class="label">集团碳排放(2025)</div>
+        <div class="value">68.9<span class="unit">万tCO₂</span></div>
+        <div class="delta down">▼ 待各厂接入</div>
+      </div>
+    </div>
+
+    <!-- ============ 第二行 · 左列：零碳进度 + 数据质量 ============ -->
+    <div class="g-left-col">
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">零碳工厂建设进度 <span class="tag">分状态</span></div>
+        <div class="panel-body" id="chartZero" style="height:150px;"></div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">数据质量与版本一致性 <span class="tag">今日</span></div>
+        <div class="panel-body" style="font-size:12px;color:#B8C4D9;">
+          <div style="display:flex;justify-content:space-between;"><span>上送批次确认率</span><span style="color:#3DDC97;">100%</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;"><span>数据完整率</span><span style="color:#3DDC97;">99.2%</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;"><span>因子版本一致性</span><span style="color:#3DDC97;">29/29 一致</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;"><span>采集断线预警</span><span style="color:#FFB020;">1 厂（阳江·台风后待修）</span></div>
+          <div style="color:#7A8BA6;margin-top:8px;">口径漂移监控：折标系数/排放因子与集团统一下发版本逐厂比对</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 第二行 · 中央：大地图（主导） ============ -->
+    <div class="panel g-map-panel">
+      <div class="panel-title">生产基地光伏分布（中国地图 · 28 境内基地） <span class="tag">气泡=装机MW · 可缩放拖拽</span></div>
+      <div class="panel-body">
+        <div id="chartMap" class="g-map-body"></div>
+      </div>
+      <div style="display:flex;gap:16px;font-size:11px;color:#7A8BA6;padding-top:6px;">
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(77,201,255,0.9);margin-right:4px;"></span>智能·整机/叶片（20 厂）</span>
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,214,102,0.95);margin-right:4px;"></span>明阳电气（7 厂）</span>
+        <span style="margin-left:auto;">海外：明阳国际（马来西亚）未列入地图</span>
+      </div>
+    </div>
+
+    <!-- ============ 第二行 · 右列：归集监控 + 报送 ============ -->
+    <div class="g-right-col">
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">归集监控 <span class="tag">实时</span></div>
+        <div class="panel-body" style="font-size:12px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;justify-content:space-between;"><span>信阳基地（XY）</span><span class="badge ok">已确认</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>大庆基地（DQ）</span><span class="badge ok">已确认</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>汕尾基地（SW）</span><span class="badge ok">已确认</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>张家口基地（ZJK）</span><span class="badge ok">已确认</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>明阳电气B厂（MY-EB）</span><span class="badge ok">已确认</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>阳江基地（YJ）</span><span class="badge warn">采集断线·待修</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>其他 23 厂</span><span class="badge ok">已确认</span></div>
+          <div style="color:#7A8BA6;margin-top:4px;">断点续传自动补传 ｜ 原始分钟级数据不出厂，仅上送统一口径汇总</div>
+        </div>
+      </div>
+      <div class="panel" style="flex:0.8;">
+        <div class="panel-title">集团报送与披露</div>
+        <div class="panel-body" style="font-size:12px;color:#B8C4D9;">
+          <div style="display:flex;justify-content:space-between;"><span>省级工业节能与绿色发展平台</span><span class="badge ok">已对接</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;"><span>国家绿色制造公共服务平台</span><span class="badge ok">已对接</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;"><span>集团ESG/可持续发展报告</span><span class="badge info">编制中</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 第三行：趋势 + 排名 + 同类对标（跨全宽） ============ -->
+    <div class="g-bottom-row">
+      <div class="panel">
+        <div class="panel-title">集团光伏发电量趋势 <span class="tag">2023–2025 真实 · 目标2030</span></div>
+        <div class="panel-body" id="chartTrend" class="g-bottom-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">2025 光伏发电量排名 <span class="tag">万kWh · 智能/电气</span></div>
+        <div class="panel-body" id="chartRank" class="g-bottom-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">同类工厂对标 <span class="tag">信阳 vs 同类基地</span></div>
+        <div class="panel-body" id="chartBench" class="g-bottom-chart"></div>
+        <div style="font-size:10px;color:#7A8BA6;padding-top:4px;">信阳前4项取真实值（装机/发电/自给率/自采率）；能效达标率 85% 与同类均值为集团接入后口径</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-footer">
+    <span>集团归集中心 ｜ 基地清单/光伏装机/发电量取《明阳集团生产基地清单(智能+电气).xlsx》真实数据 ｜ 能耗/碳排/零碳进度待各厂接入后展示 ｜ 各厂原始分钟级数据不出厂</span>
+    <span>
+      <a href="dashboard.html" style="color:#7A8BA6;text-decoration:none;margin-right:14px;">信阳大屏驾驶舱</a>
+      <a href="energy_query.html" style="color:#7A8BA6;text-decoration:none;margin-right:14px;">进入能耗查询</a>
+      <a href="index.html" style="color:#4DC9FF;text-decoration:none;">返回原型导航</a>
+    </span>
+  </div>
+</div>
+
+<script src="js/screen-nav.js"></script>
+<script>
+function tick2(){
+  var n = new Date();
+  var p = function(x){ return x<10 ? '0'+x : x; };
+  document.getElementById('clock2').textContent =
+    n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+' '+p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());
+}
+setInterval(tick2, 1000); tick2();
+
+var tip = {backgroundColor:'#122242',borderColor:'rgba(77,201,255,0.4)',textStyle:{color:'#fff'}};
+
+/* ---------- 中央大地图：中国地图 + 气泡 ---------- */
+var mapData = MY.factories.map(function (f) {
+  return {
+    name: f.name, value: f.pvMW, group: f.group,
+    value2025: f.g2025, lng: f.lng, lat: f.lat, province: f.province
+  };
+});
+echarts.registerMap('china', window.CHINA_GEOJSON);
+var mapPoints = mapData.filter(function (d) { return d.name !== '明阳国际'; });
+
+var mapChart = echarts.init(document.getElementById('chartMap'));
+mapChart.setOption({
+  tooltip: {
+    backgroundColor: '#122242', borderColor: 'rgba(77,201,255,0.4)', textStyle: { color: '#fff' },
+    formatter: function (p) {
+      var d = p.data;
+      return '<b>' + d.name + '</b>（' + (d.province || '') + '）<br/>' +
+        '光伏装机：' + (d.value || 0) + ' MW' +
+        '<br/>2025发电：' + (d.value2025 ? d.value2025.toFixed(1) + ' 万kWh' : '未并网/未上报') +
+        '<br/>分组：' + (d.group === '智能' ? '智能·整机/叶片' : '明阳电气');
+    }
+  },
+  geo: {
+    map: 'china',
+    roam: true,
+    zoom: 1.32,
+    center: [103, 35],
+    itemStyle: {
+      areaColor: 'rgba(18,34,66,0.55)',
+      borderColor: 'rgba(77,201,255,0.35)',
+      borderWidth: 0.6
+    },
+    emphasis: {
+      itemStyle: { areaColor: 'rgba(0,82,217,0.35)' },
+      label: { show: false }
+    },
+    label: { show: false }
+  },
+  series: [{
+    type: 'scatter',
+    coordinateSystem: 'geo',
+    data: mapPoints.map(function (d) {
+      return { name: d.name, value: [d.lng, d.lat, d.value, d.group], value2025: d.value2025, province: d.province };
+    }),
+    symbolSize: function (v) { return Math.max(7, Math.sqrt(v[2] || 0) * 26 + 6); },
+    itemStyle: {
+      color: function (p) {
+        return p.data.value[3] === '智能' ? 'rgba(77,201,255,0.92)' : 'rgba(255,214,102,0.96)';
+      },
+      borderColor: '#0A1428', borderWidth: 1.2,
+      shadowBlur: 10, shadowColor: 'rgba(77,201,255,0.5)'
+    },
+    label: {
+      show: true, formatter: '{b}', color: '#E8F0FF', fontSize: 11,
+      position: 'top', fontWeight: 'bold', textShadowColor: 'rgba(0,0,0,0.85)', textShadowBlur: 4
+    },
+    emphasis: { label: { show: true, fontSize: 13 } }
+  }]
+});
+
+/* 地图点击：弹出工厂明细面板（下钻交互） */
+mapChart.on('click', function (params) {
+  if (!params.data || !params.data.name) return;
+  var d = params.data;
+  // 找到完整工厂数据
+  var f = null;
+  MY.factories.forEach(function (x) { if (x.name === d.name) f = x; });
+  if (!f) return;
+  var overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(10,20,40,0.6);z-index:500;display:flex;align-items:center;justify-content:center;';
+  var g2025 = f.g2025 ? f.g2025.toFixed(1) + ' 万kWh' : '未并网/未上报';
+  var status = f.name === '阳江基地'
+    ? '<span style="color:#FFB020;">⚠ 采集断线·台风后待修</span>'
+    : '<span style="color:#3DDC97;">✓ 已确认</span>';
+  overlay.innerHTML =
+    '<div style="background:#101F3F;border:1px solid rgba(77,201,255,0.3);border-radius:12px;max-width:420px;width:92%;padding:22px 26px;color:#E8F0FF;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+    '<div style="font-size:17px;font-weight:700;">' + f.name + ' <span style="font-size:12px;color:#7A8BA6;">' + (f.province || '') + '</span></div>' +
+    '<span style="cursor:pointer;font-size:20px;color:#7A8BA6;" onclick="this.parentNode.parentNode.parentNode.remove()">✕</span></div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;">' +
+    '<div style="background:rgba(0,82,217,0.15);border-radius:8px;padding:10px;"><div style="color:#7A8BA6;font-size:11px;margin-bottom:4px;">光伏装机</div><div style="font-size:18px;font-weight:700;color:#FFD666;">' + (f.pvMW || 0) + ' MW</div></div>' +
+    '<div style="background:rgba(0,82,217,0.15);border-radius:8px;padding:10px;"><div style="color:#7A8BA6;font-size:11px;margin-bottom:4px;">2025 发电</div><div style="font-size:18px;font-weight:700;color:#4DC9FF;">' + g2025 + '</div></div>' +
+    '<div style="background:rgba(0,82,217,0.15);border-radius:8px;padding:10px;"><div style="color:#7A8BA6;font-size:11px;margin-bottom:4px;">分组</div><div style="font-size:14px;font-weight:600;">' + (f.group === '智能' ? '智能·整机/叶片' : '明阳电气') + '</div></div>' +
+    '<div style="background:rgba(0,82,217,0.15);border-radius:8px;padding:10px;"><div style="color:#7A8BA6;font-size:11px;margin-bottom:4px;">归集状态</div><div style="font-size:13px;">' + status + '</div></div>' +
+    '</div>' +
+    '<div style="margin-top:14px;display:flex;gap:8px;">' +
+    '<button style="flex:1;padding:8px;border:none;border-radius:6px;background:#0052D9;color:#fff;font-size:12px;cursor:pointer;" onclick="alert(\'原型演示：下钻该厂能碳驾驶舱（集团版按厂切换）。\');">查看该厂驾驶舱</button>' +
+    '<button style="flex:1;padding:8px;border:1px solid #4DC9FF;border-radius:6px;background:transparent;color:#4DC9FF;font-size:12px;cursor:pointer;" onclick="this.parentNode.parentNode.parentNode.remove()">关闭</button>' +
+    '</div>' +
+    '</div>';
+  overlay.onclick = function (e) { if (e.target === overlay) overlay.remove(); };
+  document.body.appendChild(overlay);
+});
+/* 窗口变化自适应：所有图表跟随容器重绘（定义于末尾，确保图表均已初始化） */
+
+/* ---------- 零碳工厂进度（分状态） ---------- */
+echarts.init(document.getElementById('chartZero')).setOption({
+  tooltip: tip,
+  series:[{type:'pie',radius:['30%','66%'],center:['32%','50%'],
+    label:{color:'#B8C4D9',fontSize:10,formatter:'{b}\n{c}厂'},
+    data:[
+      {value:3,name:'已建成',itemStyle:{color:'#00A870'}},
+      {value:9,name:'在建/已申报',itemStyle:{color:'#FFD666'}},
+      {value:17,name:'待启动',itemStyle:{color:'#3A5070'}}
+    ]}]
+});
+
+/* ---------- 集团光伏发电量趋势 vs 目标 ---------- */
+var byYear = MY.groupStats.byYear;
+echarts.init(document.getElementById('chartTrend')).setOption({
+  tooltip: tip, legend:{textStyle:{color:'#B8C4D9',fontSize:10}},
+  grid:{left:52,right:16,top:26,bottom:20},
+  xAxis:{type:'category',data:['2023','2024','2025','2030(目标)'],axisLine:{lineStyle:{color:'#3A5070'}},axisLabel:{color:'#7A8BA6',fontSize:11}},
+  yAxis:{type:'value',name:'万kWh',nameTextStyle:{color:'#7A8BA6'},axisLabel:{color:'#7A8BA6',fontSize:10},splitLine:{lineStyle:{color:'rgba(58,80,112,0.25)'}}},
+  series:[
+    {name:'光伏发电量',type:'bar',data:[byYear.y23, byYear.y24, byYear.y25, null],barWidth:34,
+      itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#FFD666'},{offset:1,color:'#0052D9'}]),borderRadius:[4,4,0,0]},
+      label:{show:true,position:'top',color:'#B8C4D9',fontSize:10}},
+    {name:'2030目标',type:'line',data:[null,null,null,4952],smooth:true,lineStyle:{color:'#3DDC97',width:2,type:'dashed'},itemStyle:{color:'#3DDC97'},
+      label:{show:true,position:'top',color:'#3DDC97',fontSize:10,formatter:'4952 万kWh'}}
+  ]
+});
+
+/* ---------- 2025 光伏发电量排名（真实，按分组着色） ---------- */
+var rank = MY.pvRank2025;
+echarts.init(document.getElementById('chartRank')).setOption({
+  tooltip: tip,
+  grid:{left:105,right:52,top:8,bottom:8},
+  xAxis:{type:'value',name:'万kWh',nameTextStyle:{color:'#7A8BA6'},axisLabel:{color:'#7A8BA6',fontSize:10},splitLine:{lineStyle:{color:'rgba(58,80,112,0.25)'}}},
+  yAxis:{type:'category',data:rank.map(function(f){return f.name;}),axisLine:{lineStyle:{color:'#3A5070'}},axisLabel:{color:'#B8C4D9',fontSize:11}},
+  series:[{type:'bar',data:rank.map(function(f){return f.value;}),barWidth:12,
+    itemStyle:{color:function(p){
+      var g = rank[p.dataIndex].group;
+      return g === '智能' ? '#0052D9' : '#FFD666';
+    },borderRadius:[0,3,3,0]},
+    label:{show:true,position:'right',color:'#B8C4D9',fontSize:10,formatter:function(p){return p.value.toFixed(1);}}}
+  ]
+});
+
+/* ---------- 同类工厂对标：信阳 vs 同类基地 ---------- */
+echarts.init(document.getElementById('chartBench')).setOption({
+  tooltip: tip, legend:{bottom:0,textStyle:{color:'#B8C4D9',fontSize:9}},
+  radar:{indicator:[
+    {name:'光伏装机MW',max:7},{name:'2025发电量',max:700},{name:'绿电自给率%',max:100},
+    {name:'数据自采率%',max:100},{name:'能效达标率%',max:100}
+  ],axisName:{color:'#B8C4D9',fontSize:9},splitLine:{lineStyle:{color:'rgba(58,80,112,0.3)'}},splitArea:{areaStyle:{color:['rgba(0,82,217,0.05)','rgba(0,82,217,0.1)']}}},
+  series:[{type:'radar',data:[
+    {name:'信阳基地',value:[5.92,440.8,40.2,71.3,85],areaStyle:{color:'rgba(255,214,102,0.25)'},lineStyle:{color:'#FFD666'},itemStyle:{color:'#FFD666'}},
+    {name:'同类基地均值',value:[2.9,326,28,55,70],areaStyle:{color:'rgba(77,201,255,0.2)'},lineStyle:{color:'#4DC9FF'},itemStyle:{color:'#4DC9FF'}}
+  ]}]
+});
+
+/* 窗口变化自适应：所有图表跟随容器重绘，避免固定高度溢出重叠 */
+var allCharts = [mapChart];
+['chartZero','chartTrend','chartRank','chartBench'].forEach(function (id) {
+  var el = document.getElementById(id);
+  if (el && echarts.getInstanceByDom(el)) allCharts.push(echarts.getInstanceByDom(el));
+});
+var resizeTimer2;
+window.addEventListener('resize', function () {
+  clearTimeout(resizeTimer2);
+  resizeTimer2 = setTimeout(function () {
+    allCharts.forEach(function (c) { c.resize(); });
+  }, 100);
+});
+</script>
+</body>
+</html>
